@@ -391,6 +391,109 @@
     .faq-item.open .faq-icon { transform: rotate(180deg); }
     .faq-icon { transition: transform 0.2s ease; flex-shrink: 0; }
 
+    /* 블로그 현장 기록 */
+    .blog-teaser {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .blog-teaser p { font-size: 14px; color: var(--ink-muted); margin-bottom: 16px; }
+    .blog-teaser-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .blog-teaser-thumbs img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+      background: var(--surface-soft);
+    }
+    @media (max-width: 720px) {
+      .blog-teaser { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+    }
+
+    .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 920px) {
+      .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .post-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .post-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .post-card:hover { border-color: var(--accent); }
+    .post-thumb {
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .post-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .post-card:hover .post-thumb img { transform: scale(1.03); }
+    .post-body { padding: 18px 18px 16px; display: flex; flex-direction: column; flex: 1; }
+    .post-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .post-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .post-date { font-size: 12px; color: var(--ink-muted); }
+    .post-title { font-size: 16px; font-weight: 700; line-height: 1.42; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .post-title a { color: inherit; text-decoration: none; }
+    .post-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 14px; }
+    .post-link {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .post-url { font-size: 11px; color: var(--ink-muted); word-break: break-all; line-height: 1.35; }
+    .post-arrow { font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+
+    .blog-more {
+      margin-top: 22px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .blog-more-text { font-size: 14px; color: var(--ink-muted); }
+    .blog-more-text strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+    .blog-more-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
     footer {
       padding: 24px 0 20px;
       border-top: 1px solid var(--line);
@@ -449,6 +552,7 @@
         <button type="button" class="nav-tab" data-tab="cost">상품 · 비용</button>
         <button type="button" class="nav-tab" data-tab="basic">기초수급자 안내</button>
         <button type="button" class="nav-tab" data-tab="steps">진행 절차</button>
+        <button type="button" class="nav-tab" data-tab="reviews">현장 사례 · 후기</button>
         <button type="button" class="nav-tab" data-tab="faq">자주 묻는 질문</button>
       </div>
     </nav>
@@ -511,6 +615,23 @@
             첫 전화부터 장례식장 안내, 입관, 발인, 화장장 동행까지 30년 장례를 이어온 장례지도사가 끝까지 직접 모십니다.
           </p>
           <a class="btn-primary" href="tel:01044401112">장례지도사 직통 연결 (010-4440-1112)</a>
+        </div>
+      </section>
+
+      <section class="blog-teaser" aria-label="네이버 블로그 현장 기록">
+        <div>
+          <span class="eyebrow">네이버 블로그 현장 기록</span>
+          <h2 class="sec-title serif" style="margin-bottom:8px;">실제로 모신 장례를 글로 남깁니다</h2>
+          <p>
+            부산·경남에서 직접 진행한 장례 후기와 비용 안내 글을 네이버 블로그에 올리고 있습니다.
+            상담 전에 현장 사진과 실제 비용 흐름을 먼저 확인해 보세요.
+          </p>
+          <button type="button" class="btn-secondary" data-go-tab="reviews">현장 사례 · 후기 보기 →</button>
+        </div>
+        <div class="blog-teaser-thumbs" aria-hidden="true">
+          <img src="img/blog/busan-3day-review.jpg" alt="" loading="lazy" />
+          <img src="img/blog/kimhae-basic-case.jpg" alt="" loading="lazy" />
+          <img src="img/blog/yeongnak-memorial.jpg" alt="" loading="lazy" />
         </div>
       </section>
     </div>
@@ -676,7 +797,138 @@
       </div>
     </div>
 
-    <!-- 5. 자주 묻는 질문 -->
+    <!-- 5. 현장 사례 · 후기 (네이버 블로그 연동) -->
+    <div class="tab-panel" id="panel-reviews">
+      <span class="eyebrow">네이버 블로그 · 후불 약속장례 (편안한꿈상조)</span>
+      <h2 class="sec-title serif">약속장례가 실제로 진행하며 남긴 기록</h2>
+      <p class="sec-sub">
+        부산·경남에서 직접 모신 장례의 현장 후기와, 비용·행정 안내 글을 블로그에 올리고 있습니다.
+        각 카드의 주소를 누르면 네이버 블로그 원문이 새 창으로 열립니다.
+      </p>
+
+      <div class="post-grid">
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/kimhae-cost-guide.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">비용 안내</span>
+              <time class="post-date" datetime="2026-12-09">2026.12.09</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener">김해 장례비용 총정리｜3일장·무빈소·기초수급자 얼마인지 한 번에</a></h3>
+            <p class="post-desc">김해 기준 일반 3일장·무빈소·기초수급자 세 가지 경우의 총비용과 실제 부담액을 한눈에 비교해 정리했습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224507702531</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/busan-3day-review.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 후기</span>
+              <time class="post-date" datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener">부산 3일장 실제 진행 후기｜빈소·조문객·비용 전부 정리</a></h3>
+            <p class="post-desc">조문객 80~100명 규모로 부산 시내 장례식장 일반실에서 진행한 3일장. 빈소 선택부터 실제 비용 구성, 발인·화장 동행까지 담았습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224503689894</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/basic-funeral-grant.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">행정 안내</span>
+              <time class="post-date" datetime="2026-12-02">2026.12.02</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener">기초수급자 장제급여 80만원｜신청 방법과 서류 총정리</a></h3>
+            <p class="post-desc">2026년 기준 장제급여 80만원, 받을 수 있는 대상과 신청 서류·화장장 감면까지 실제 신청 흐름대로 정리했습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224498653636</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/kimhae-basic-case.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-11-04">2026.11.04</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener">김해 장례식장 기초수급자 장례</a></h3>
+            <p class="post-desc">기초수급자 무빈소로 문의가 왔다가 가족과 상의해 빈소를 차린 김해 장례. 화장·입관 예약까지 진행한 기록입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224464721738</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/busan-samsin-case.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-10-26">2026.10.26</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener">부산 삼신 아버지 장례식</a></h3>
+            <p class="post-desc">비용 부담으로 무빈소·간소 진행을 상담했지만 가족과 친지의 뜻으로 일정이 바뀐 장례. 진행이 바뀌어도 무리한 추가 요구 없이 마무리한 이야기입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224454321121</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/blog/yeongnak-memorial.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-10-21">2026.10.21</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener">부산 기초수급자 영락공원 합장 장례</a></h3>
+            <p class="post-desc">가족들이 외지에 살아 계속 유골함을 모시기 어렵다는 사정으로 부산영락공원 영락정 합장으로 모신 기초수급자 장례 기록입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224449264046</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-more">
+        <p class="blog-more-text">
+          <strong>블로그에는 이 밖에도 지역별 장례비용 안내와 현장 기록이 계속 올라갑니다.</strong>
+          blog.naver.com/promise_rio
+        </p>
+        <div class="blog-more-actions">
+          <a class="btn-secondary" href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener">블로그 전체 보기 →</a>
+          <a class="btn-primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 자주 묻는 질문 -->
     <div class="tab-panel" id="panel-faq">
       <h2 class="sec-title serif">자주 묻는 질문</h2>
       <p class="sec-sub">상담 전에 많이 물어보시는 내용을 정리했습니다.</p>
@@ -722,7 +974,8 @@
 
     <footer>
       <strong>후불 약속장례 (편안한꿈상조)</strong><br />
-      부산 · 경남 · 울산 · 대구 전 지역 상담 가능 · 직통 전화 010-4440-1112
+      부산 · 경남 · 울산 · 대구 전 지역 상담 가능 · 직통 전화 010-4440-1112<br />
+      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a>
     </footer>
   </main>
 
