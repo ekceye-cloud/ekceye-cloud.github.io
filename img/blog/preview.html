@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>후불 약속장례 · 장례지도사 직통 안내</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-soft: #f3efe9;
+      --ink: #1e242b;
+      --ink-muted: #5a6470;
+      --line: #e5dfd5;
+      --accent: #8c6d46;
+      --accent-dark: #6f5433;
+      --accent-soft: #f5efe6;
+      --navy: #1d2b3a;
+      --navy-ink: #ffffff;
+      --warn-bg: #fdf6ef;
+      --shadow: 0 10px 30px rgba(30, 36, 43, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13161a;
+        --surface: #1b2026;
+        --surface-soft: #232931;
+        --ink: #f1efe9;
+        --ink-muted: #a6adb6;
+        --line: #2d343e;
+        --accent: #c5a477;
+        --accent-dark: #dfc094;
+        --accent-soft: rgba(197, 164, 119, 0.14);
+        --navy: #c5a477;
+        --navy-ink: #13161a;
+        --warn-bg: rgba(197, 164, 119, 0.1);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .serif { font-family: "Hahmlet", "Pretendard", Georgia, serif; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* 상단 헤더 & 카테고리 네비 */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .header-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--navy);
+      color: var(--navy-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-bar {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .nav-scroll {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 8px 0;
+      min-width: 0;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--navy);
+      color: var(--navy-ink);
+    }
+
+    /* 카테고리 패널 */
+    .tab-panel { display: none; padding: 32px 0 24px; }
+    .tab-panel.active { display: block; }
+
+    /* 히어로 */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    .hero-visual {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+    }
+    .hero-visual img, .banner-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-visual {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      height: 210px;
+      margin-bottom: 24px;
+      background: var(--surface-soft);
+    }
+    .director-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .director-photo {
+      width: 150px;
+      height: 185px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .director-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .director-body .card-num { margin-bottom: 6px; }
+    .director-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .director-body p { font-size: 14px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 14px; }
+    @media (max-width: 600px) {
+      .director-card { grid-template-columns: 1fr; text-align: left; padding: 20px; }
+      .director-photo { width: 130px; height: 160px; }
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(25px, 4.8vw, 36px);
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+    .hero-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .hero-notice strong { color: var(--accent-dark); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--navy); color: var(--navy-ink); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+
+    /* 섹션 공통 */
+    .sec-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
+    .block-gap { margin-top: 32px; }
+
+    /* 카드 그리드 */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-num { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .card p { font-size: 14px; color: var(--ink-muted); line-height: 1.55; }
+
+    /* 비교표 */
+    .compare-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 14px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--surface-soft); font-weight: 700; font-size: 13px; color: var(--ink-muted); }
+    td.highlight, th.highlight { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    /* 계산기 */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .calc-group { margin-bottom: 18px; }
+    .calc-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .result-panel { background: var(--surface-soft); border-radius: 14px; padding: 18px; margin-top: 8px; }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .result-title { font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+    .result-price { font-size: 24px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+    .result-desc { font-size: 14px; color: var(--ink); margin-bottom: 14px; }
+    .split-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 13px; }
+    .list-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .list-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .list-box ul { list-style: none; color: var(--ink-muted); }
+    .list-box li { padding: 3px 0; }
+
+    /* 기초수급자 강조 박스 */
+    .highlight-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .highlight-banner .big-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 6px 0 8px;
+    }
+
+    /* 진행 순서 */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--ink-muted); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 18px 16px; font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform 0.2s ease; flex-shrink: 0; }
+
+    /* 블로그 현장 기록 */
+    .blog-teaser {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .blog-teaser p { font-size: 14px; color: var(--ink-muted); margin-bottom: 16px; }
+    .blog-teaser-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .blog-teaser-thumbs img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+      background: var(--surface-soft);
+    }
+    @media (max-width: 720px) {
+      .blog-teaser { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+    }
+
+    .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 920px) {
+      .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .post-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .post-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .post-card:hover { border-color: var(--accent); }
+    .post-thumb {
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .post-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .post-card:hover .post-thumb img { transform: scale(1.03); }
+    .post-body { padding: 18px 18px 16px; display: flex; flex-direction: column; flex: 1; }
+    .post-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .post-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .post-date { font-size: 12px; color: var(--ink-muted); }
+    .post-title { font-size: 16px; font-weight: 700; line-height: 1.42; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .post-title a { color: inherit; text-decoration: none; }
+    .post-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 14px; }
+    .post-link {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .post-url { font-size: 11px; color: var(--ink-muted); word-break: break-all; line-height: 1.35; }
+    .post-arrow { font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+
+    .blog-more {
+      margin-top: 22px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .blog-more-text { font-size: 14px; color: var(--ink-muted); }
+    .blog-more-text strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+    .blog-more-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    footer {
+      padding: 24px 0 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+    }
+
+    /* 하단 고정 전화 바 */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .sticky-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-text { font-size: 13px; line-height: 1.35; }
+    .sticky-text strong { display: block; font-size: 14px; }
+    .sticky-text span { color: var(--ink-muted); font-size: 12px; }
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: var(--navy-ink);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span class="serif">후불 약속장례</span>
+      </div>
+      <a class="header-tel" href="tel:01044401112">24시 직통 상담</a>
+    </div>
+    <nav class="nav-bar" aria-label="카테고리 메뉴">
+      <div class="wrap nav-scroll" id="navTabs">
+        <button type="button" class="nav-tab active" data-tab="home">홈 · 약속</button>
+        <button type="button" class="nav-tab" data-tab="cost">상품 · 비용</button>
+        <button type="button" class="nav-tab" data-tab="basic">기초수급자 안내</button>
+        <button type="button" class="nav-tab" data-tab="steps">진행 절차</button>
+        <button type="button" class="nav-tab" data-tab="reviews">현장 사례 · 후기</button>
+        <button type="button" class="nav-tab" data-tab="faq">자주 묻는 질문</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 홈 · 약속 -->
+    <div class="tab-panel active" id="panel-home">
+      <div class="hero hero-grid">
+        <div>
+          <span class="eyebrow">부산 · 경남 · 울산 · 대구 · 30년 장례를 이어온 장례지도사 직통</span>
+          <h1 class="serif">숨김없이 정직하게,<br />장례지도사 진행비만 받습니다.</h1>
+          <p>
+            갑작스러운 이별 앞에서 절차와 비용 때문에 막막하지 않으시도록,
+            처음 전화부터 발인·화장장·사후 행정 안내까지 30년 장례를 이어온 장례지도사가 직접 곁에서 함께합니다.
+          </p>
+          <div class="hero-notice">
+            <strong>임종 직후 첫 전화 안내:</strong> 병원이나 장례식장에 먼저 연락하시기 전에 전화 주시면,
+            불필요한 빈소·용품 비용 없이 상황에 꼭 맞는 장례식장과 진행 방식을 바로 안내해 드립니다.
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a class="btn-primary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
+            <button type="button" class="btn-secondary" data-go-tab="cost">예상 진행비 계산해 보기</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="../hero.png" alt="정갈한 흰 국화와 금빛 선이 어우러진 추모 이미지" />
+        </div>
+      </div>
+
+      <h2 class="sec-title serif">유가족이 가장 불안해하시는 세 가지</h2>
+      <p class="sec-sub">경황없는 틈을 탄 관행 대신, 약속장례는 세 가지 원칙을 지킵니다.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">원칙 01 · 불필요한 권유 없음</div>
+          <h3>상황에 꼭 맞는 진행만</h3>
+          <p>조문객이 많지 않거나 간소한 가족장을 원하시면, 비싼 빈소나 고가 용품을 권하지 않고 무빈소·실속 진행으로 안내합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">원칙 02 · 투명한 비용 구조</div>
+          <h3>시설 실비와 진행비 분리</h3>
+          <p>장례식장·안치실·화장장 비용에 대행 마진을 붙이지 않습니다. 시설에는 실비만 내시고, 저에게는 진행비만 주시면 됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">원칙 03 · 부당 추가금 0원</div>
+          <h3>노잣돈·수고비 절대 없음</h3>
+          <p>사전 안내드린 진행비 외에 노잣돈·수고비·미사용 품목 강매를 하지 않으며, 100% 장례 후 정산합니다.</p>
+        </article>
+      </div>
+
+      <section class="director-card" aria-label="장례지도사 인사말">
+        <div class="director-photo">
+          <img src="../director.png" alt="후불 약속장례 장례지도사 일러스트 프로필" />
+        </div>
+        <div class="director-body">
+          <div class="card-num">직접 상담 · 직접 동행</div>
+          <h3 class="serif">"마지막 길, 가족의 마음으로 함께합니다."</h3>
+          <p>
+            갑작스러운 이별 앞에서 막막하실 때, 상담만 따로 받고 현장에 다른 사람이 나가지 않습니다.
+            첫 전화부터 장례식장 안내, 입관, 발인, 화장장 동행까지 30년 장례를 이어온 장례지도사가 끝까지 직접 모십니다.
+          </p>
+          <a class="btn-primary" href="tel:01044401112">장례지도사 직통 연결 (010-4440-1112)</a>
+        </div>
+      </section>
+
+      <section class="blog-teaser" aria-label="네이버 블로그 현장 기록">
+        <div>
+          <span class="eyebrow">네이버 블로그 현장 기록</span>
+          <h2 class="sec-title serif" style="margin-bottom:8px;">실제로 모신 장례를 글로 남깁니다</h2>
+          <p>
+            부산·경남에서 직접 진행한 장례 후기와 비용 안내 글을 네이버 블로그에 올리고 있습니다.
+            상담 전에 현장 사진과 실제 비용 흐름을 먼저 확인해 보세요.
+          </p>
+          <button type="button" class="btn-secondary" data-go-tab="reviews">현장 사례 · 후기 보기 →</button>
+        </div>
+        <div class="blog-teaser-thumbs" aria-hidden="true">
+          <img src="busan-3day-review.jpg" alt="" loading="lazy" />
+          <img src="kimhae-basic-case.jpg" alt="" loading="lazy" />
+          <img src="yeongnak-memorial.jpg" alt="" loading="lazy" />
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. 상품 · 비용 -->
+    <div class="tab-panel" id="panel-cost">
+      <h2 class="sec-title serif">상황별 예상 진행비 계산기</h2>
+      <p class="sec-sub">원하시는 장례 형태와 지역을 선택해 예상 진행비를 확인해 보세요.</p>
+
+      <div class="calc-box">
+        <div class="calc-group">
+          <span class="calc-label">1. 장례 형태 선택</span>
+          <div class="chip-row" id="typeChips">
+            <button type="button" class="chip active" data-type="mubinso">무빈소 장례 (조문 없는 가족장)</button>
+            <button type="button" class="chip" data-type="basic">기초생활수급자 무빈소</button>
+            <button type="button" class="chip" data-type="general">일반 3일장 (빈소 진행)</button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">2. 진행 지역 선택</span>
+          <div class="chip-row" id="regionChips">
+            <button type="button" class="chip active" data-region="busan">부산 전역</button>
+            <button type="button" class="chip" data-region="gyeongnam">김해 · 창원 · 양산 · 경남</button>
+            <button type="button" class="chip" data-region="other">울산 · 대구</button>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-top">
+            <span class="result-title" id="resLabel">무빈소 장례 · 장례지도사 진행비</span>
+            <span class="result-price" id="resPrice">100만 ~ 120만 원</span>
+          </div>
+          <p class="result-desc" id="resDesc">
+            빈소를 차리지 않고 안치·입관·발인·화장까지 간소하게 모시는 방식입니다. (부산 전 지역 출동 가능)
+          </p>
+          <div class="split-lists">
+            <div class="list-box">
+              <h4>진행비에 포함되는 지원</h4>
+              <ul>
+                <li>• 임종 직후 상담 및 장례식장·안치실 안내</li>
+                <li>• 화장장 예약 대행 및 필요 서류 안내</li>
+                <li>• 입관 예식 진행 및 발인·화장장 동행</li>
+                <li>• 사망신고·장제급여 등 사후 행정 안내</li>
+              </ul>
+            </div>
+            <div class="list-box">
+              <h4>시설에 직접 내시는 실비 (별도)</h4>
+              <ul>
+                <li>• 장례식장 안치실·빈소 사용료</li>
+                <li>• 화장장 사용료 (관내/관외 기준 상이)</li>
+                <li>• 관·수의 등 선택 용품 및 식대</li>
+                <li>• 기초수급자 장제급여 80만 원 별도 지원</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-gap">
+        <h2 class="sec-title serif">기존 상조와 무엇이 다른가요?</h2>
+        <p class="sec-sub">가입비·월 납입금·광고비 없이 장례지도사 진행비만 내는 구조입니다.</p>
+        <div class="compare-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th class="highlight">후불 약속장례 (직통)</th>
+                <th>일반 선불 상조</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>가입비 · 월 납입금</td>
+                <td class="highlight">0원 (100% 후불 정산)</td>
+                <td>매월 수만 원씩 수년간 납입</td>
+              </tr>
+              <tr>
+                <td>비용 구조</td>
+                <td class="highlight">무빈소 100~120만 · 수급자 실부담 20~40만</td>
+                <td>패키지 300~500만 원대 + 추가 옵션</td>
+              </tr>
+              <tr>
+                <td>장례식장·화장장 마진</td>
+                <td class="highlight">없음 (시설에 실비 직접 납부)</td>
+                <td>연계 시설·용품 패키지 일괄 청구</td>
+              </tr>
+              <tr>
+                <td>상담 및 현장 진행</td>
+                <td class="highlight">첫 전화부터 발인까지 담당 지도사 1:1 전담</td>
+                <td>콜센터 접수 후 현장 인력 배정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 기초수급자 안내 -->
+    <div class="tab-panel" id="panel-basic">
+      <div class="highlight-banner">
+        <span class="eyebrow" style="margin-bottom:8px;">기초생활수급자 장례 지원</span>
+        <h2 class="sec-title serif">장제급여 80만 원 차감 후 실제 부담</h2>
+        <div class="big-num">실부담 20만 ~ 40만 원</div>
+        <p style="font-size:14px; color:var(--ink-muted);">
+          무빈소 장례 진행비(100~120만 원)에서 정부 장제급여 80만 원을 지원받으시면,
+          유가족분께서 실질적으로 부담하시는 진행비는 20~40만 원 수준입니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">지원 대상</div>
+          <h3>기초생활수급자 (생계·의료·주거)</h3>
+          <p>고인께서 기초생활수급자(생계·의료·주거급여 수급자)이신 경우, 실제 장례를 치른 분께 장제급여 80만 원이 지급됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">신청 방법</div>
+          <h3>사망신고 시 함께 신청</h3>
+          <p>장례를 마친 뒤 관할 행정복지센터(주민센터)에서 사망신고를 하실 때 장제급여 신청서를 같이 제출하시면 계좌로 입금됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">안내 지원</div>
+          <h3>필요 서류까지 꼼꼼히</h3>
+          <p>장례 영수증·사망진단서 등 행정복지센터 제출 서류가 누락되지 않도록 현장에서 빠짐없이 챙겨 드립니다.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- 4. 진행 절차 -->
+    <div class="tab-panel" id="panel-steps">
+      <div class="banner-visual">
+        <img src="../care.png" alt="촛불과 흰 꽃이 놓인 평온한 추모 공간 이미지" />
+      </div>
+      <h2 class="sec-title serif">접수부터 사후 행정까지 5단계 동행</h2>
+      <p class="sec-sub">무엇을 먼저 해야 할지 모르실 때도 순서대로 빠짐없이 챙겨 드립니다.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-badge">01 · 긴급 접수</span>
+          <h3>첫 전화 상담</h3>
+          <p>임종 직후 010-4440-1112로 전화 주시면 상황별 가장 알맞은 장례식장을 바로 안내합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">02 · 출동·이송</span>
+          <h3>안치 및 일정 확정</h3>
+          <p>고인 이송·안치실 배정과 함께 화장장 예약, 빈소(또는 무빈소) 일정을 확정합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">03 · 입관 예식</span>
+          <h3>정성스런 입관</h3>
+          <p>유가족의 뜻과 종교에 맞춰 입관을 모시고, 꼭 필요한 용품만 준비합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">04 · 발인·안치</span>
+          <h3>화장장까지 동행</h3>
+          <p>발인부터 화장·봉안까지 마지막 길 곁을 지키며 모든 절차를 마무리합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">05 · 사후 안내</span>
+          <h3>후불 정산·행정</h3>
+          <p>투명한 정산 후 사망신고·장제급여 신청 등 필요한 사후 행정 절차까지 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 현장 사례 · 후기 (네이버 블로그 연동) -->
+    <div class="tab-panel" id="panel-reviews">
+      <span class="eyebrow">네이버 블로그 · 후불 약속장례 (편안한꿈상조)</span>
+      <h2 class="sec-title serif">약속장례가 실제로 진행하며 남긴 기록</h2>
+      <p class="sec-sub">
+        부산·경남에서 직접 모신 장례의 현장 후기와, 비용·행정 안내 글을 블로그에 올리고 있습니다.
+        각 카드의 주소를 누르면 네이버 블로그 원문이 새 창으로 열립니다.
+      </p>
+
+      <div class="post-grid">
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="kimhae-cost-guide.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">비용 안내</span>
+              <time class="post-date" datetime="2026-12-09">2026.12.09</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener">김해 장례비용 총정리｜3일장·무빈소·기초수급자 얼마인지 한 번에</a></h3>
+            <p class="post-desc">김해 기준 일반 3일장·무빈소·기초수급자 세 가지 경우의 총비용과 실제 부담액을 한눈에 비교해 정리했습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224507702531" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224507702531</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="busan-3day-review.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 후기</span>
+              <time class="post-date" datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener">부산 3일장 실제 진행 후기｜빈소·조문객·비용 전부 정리</a></h3>
+            <p class="post-desc">조문객 80~100명 규모로 부산 시내 장례식장 일반실에서 진행한 3일장. 빈소 선택부터 실제 비용 구성, 발인·화장 동행까지 담았습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224503689894" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224503689894</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="basic-funeral-grant.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">행정 안내</span>
+              <time class="post-date" datetime="2026-12-02">2026.12.02</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener">기초수급자 장제급여 80만원｜신청 방법과 서류 총정리</a></h3>
+            <p class="post-desc">2026년 기준 장제급여 80만원, 받을 수 있는 대상과 신청 서류·화장장 감면까지 실제 신청 흐름대로 정리했습니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224498653636" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224498653636</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="kimhae-basic-case.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-11-04">2026.11.04</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener">김해 장례식장 기초수급자 장례</a></h3>
+            <p class="post-desc">기초수급자 무빈소로 문의가 왔다가 가족과 상의해 빈소를 차린 김해 장례. 화장·입관 예약까지 진행한 기록입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224464721738" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224464721738</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="busan-samsin-case.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-10-26">2026.10.26</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener">부산 삼신 아버지 장례식</a></h3>
+            <p class="post-desc">비용 부담으로 무빈소·간소 진행을 상담했지만 가족과 친지의 뜻으로 일정이 바뀐 장례. 진행이 바뀌어도 무리한 추가 요구 없이 마무리한 이야기입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224454321121" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224454321121</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-thumb" href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="yeongnak-memorial.jpg" alt="" loading="lazy" width="760" height="475" />
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">현장 사례</span>
+              <time class="post-date" datetime="2026-10-21">2026.10.21</time>
+            </div>
+            <h3 class="post-title"><a href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener">부산 기초수급자 영락공원 합장 장례</a></h3>
+            <p class="post-desc">가족들이 외지에 살아 계속 유골함을 모시기 어렵다는 사정으로 부산영락공원 영락정 합장으로 모신 기초수급자 장례 기록입니다.</p>
+            <a class="post-link" href="https://blog.naver.com/promise_rio/224449264046" target="_blank" rel="noopener">
+              <span class="post-url">blog.naver.com/promise_rio/224449264046</span>
+              <span class="post-arrow">블로그에서 보기 →</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-more">
+        <p class="blog-more-text">
+          <strong>블로그에는 이 밖에도 지역별 장례비용 안내와 현장 기록이 계속 올라갑니다.</strong>
+          blog.naver.com/promise_rio
+        </p>
+        <div class="blog-more-actions">
+          <a class="btn-secondary" href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener">블로그 전체 보기 →</a>
+          <a class="btn-primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 자주 묻는 질문 -->
+    <div class="tab-panel" id="panel-faq">
+      <h2 class="sec-title serif">자주 묻는 질문</h2>
+      <p class="sec-sub">상담 전에 많이 물어보시는 내용을 정리했습니다.</p>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>정말 장례식장이나 화장장 비용에 추가 수수료가 없나요?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            네. 장례식장 사용료, 안치실 비용, 화장장 수수료는 유가족분께서 해당 시설에 직접 실비로 납부하시며, 저는 장례지도사 진행비만 받습니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>기초생활수급자 장제급여 80만 원은 어떻게 지원받나요?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            사망신고와 함께 관할 행정복지센터(주민센터)에 장제급여를 신청하시면 80만 원이 지원됩니다. 무빈소 진행(100~120만 원) 기준 실제 부담은 20~40만 원 선으로 줄어듭니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>이미 병원에서 임종하셨는데 연락드려도 되나요?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            물론입니다. 병원 장례식장 계약을 확정하기 전이라면 언제든 연락 주셔도 됩니다. 상황에 맞는 장례식장 안내나 무빈소 진행 여부를 바로 상담해 드립니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>부산 외 경남·울산·대구 지역도 출동 가능한가요?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            네. 부산을 중심으로 김해, 창원(마산·진해), 양산, 진주, 통영 등 경남 전역과 울산·대구 지역까지 직접 출동해 모시고 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <strong>후불 약속장례 (편안한꿈상조)</strong><br />
+      부산 · 경남 · 울산 · 대구 전 지역 상담 가능 · 직통 전화 010-4440-1112<br />
+      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a>
+    </footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-text">
+        <strong>장례지도사 직통 상담</strong>
+        <span>24시간 연결 · 선결제 없음</span>
+      </div>
+      <a class="sticky-btn" href="tel:01044401112">010-4440-1112 전화하기</a>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll("#navTabs .nav-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "panel-" + tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("navTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-tab");
+      if (!btn) return;
+      switchTab(btn.dataset.tab);
+    });
+
+    document.querySelectorAll("[data-go-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goTab));
+    });
+
+    const DATA = {
+      mubinso: {
+        label: "무빈소 장례 · 장례지도사 진행비",
+        price: "100만 ~ 120만 원",
+        desc: "빈소를 차리지 않고 안치·입관·발인·화장까지 간소하게 모시는 방식입니다."
+      },
+      basic: {
+        label: "기초생활수급자 무빈소 · 장제급여 80만 원 차감 후 실부담",
+        price: "실부담 20만 ~ 40만 원",
+        desc: "무빈소 진행비 100~120만 원에서 정부 장제급여 80만 원을 차감한 실질 부담 기준입니다."
+      },
+      general: {
+        label: "일반 3일장 · 장례지도사 진행비",
+        price: "200만 원대 (상담 후 확정)",
+        desc: "조문객을 모시는 일반 3일장 기준이며, 빈소 규모와 요청 사항에 따라 상담 시 투명하게 안내해 드립니다."
+      }
+    };
+
+    const REGION_NOTE = {
+      busan: "부산 전 지역 출동 가능",
+      gyeongnam: "김해·창원·양산·진주·통영 등 경남 전역 출동 가능",
+      other: "울산·대구 지역 출동 가능 (거리·일정 사전 안내)"
+    };
+
+    let currentType = "mubinso";
+    let currentRegion = "busan";
+
+    function renderCalc() {
+      const info = DATA[currentType];
+      document.getElementById("resLabel").textContent = info.label;
+      document.getElementById("resPrice").textContent = info.price;
+      document.getElementById("resDesc").textContent = info.desc + " (" + REGION_NOTE[currentRegion] + ")";
+    }
+
+    document.getElementById("typeChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#typeChips .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentType = btn.dataset.type;
+      renderCalc();
+    });
+
+    document.getElementById("regionChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#regionChips .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentRegion = btn.dataset.region;
+      renderCalc();
+    });
+
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>
