@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>모바일 화면 확인용 (임시)</title>
+  <style>
+    body { margin: 0; background: #9aa0a6; font-family: -apple-system, "Malgun Gothic", sans-serif; padding: 16px; }
+    .row { display: flex; gap: 24px; justify-content: center; align-items: flex-start; }
+    .phone { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); overflow: hidden; }
+    .cap { color: #fff; font-size: 12px; margin: 0 0 6px 4px; }
+    iframe { display: block; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <div>
+      <p class="cap">390 × 844 (Android · iPhone 보통)</p>
+      <div class="phone"><iframe src="index.html" width="390" height="820" title="모바일 390"></iframe></div>
+    </div>
+    <div>
+      <p class="cap">320 × 568 (작은 화면)</p>
+      <div class="phone"><iframe src="index.html" width="320" height="568" title="모바일 320"></iframe></div>
+    </div>
+  </div>
+</body>
+</html>
