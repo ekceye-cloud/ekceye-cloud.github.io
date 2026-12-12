@@ -230,6 +230,8 @@
     @media (max-width: 720px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero h1 br { display: none; }
+      .hero .hero-kicker { font-size: 13.5px; letter-spacing: 0.06em; margin-bottom: 8px; }
+      .hero .hero-region { font-size: 11.5px; margin-top: 12px; }
     }
     .hero-visual {
       border-radius: 20px;
@@ -298,19 +300,27 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
+    .hero .hero-kicker {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--brand-gold);
+      margin-bottom: 10px;
+    }
+    .hero .hero-region {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin: 14px 0 0;
+    }
     .hero h1 {
       font-size: clamp(30px, 4.6vw, 52px);
       line-height: 1.26;
       font-weight: 700;
       letter-spacing: -0.035em;
-      margin-bottom: 16px;
+      margin-bottom: 0;
       word-break: keep-all;
-    }
-    .hero h1 .h1-lead {
-      display: block;
-      font-size: 1.05em;
-      letter-spacing: -0.04em;
-      margin-bottom: 0.06em;
     }
     .hero p {
       font-size: 14.5px;
@@ -820,9 +830,9 @@
     <!-- 1. 홈 · 약속 -->
     <div class="tab-panel active" id="panel-home">
       <div class="hero">
-        <span class="eyebrow">부산 · 경남 · 울산 · 대구 · 30년 장례를 이어온 장례지도사 직통</span>
-        <h1 class="serif"><span class="h1-lead">숨김없이 정직하게.</span>
-          30년 장례를 이어온 약속장례가 처음부터 끝까지 함께합니다.</h1>
+        <p class="hero-kicker">숨김없이 정직하게.</p>
+        <h1 class="serif">30년 장례를 이어온 약속장례가<br />
+          처음부터 끝까지 함께합니다.</h1>
         <div class="hero-grid">
           <div class="hero-copy">
             <p>
@@ -836,6 +846,7 @@
               <a class="btn-primary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
               <button type="button" class="btn-secondary" data-go-tab="cost">예상 진행비 계산해 보기</button>
             </div>
+            <p class="hero-region">부산 · 경남 · 울산 · 대구 24시간 직통 상담</p>
           </div>
           <div class="hero-visual">
             <img src="hero.png" alt="정갈한 흰 국화와 금빛 선이 어우러진 추모 이미지" />
