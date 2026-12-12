@@ -41,6 +41,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -494,6 +495,164 @@
     .blog-more-text strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
     .blog-more-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+    /* 가격의 원칙 */
+    .price-principle { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .price-principle { grid-template-columns: 1fr; } }
+    .pp-panel {
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .pp-panel.bad { background: var(--surface-soft); }
+    .pp-panel.good { background: var(--accent-soft); border-color: var(--accent); }
+    .pp-label { font-size: 12px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink-muted); margin-bottom: 14px; }
+    .pp-panel.good .pp-label { color: var(--accent-dark); }
+    .pp-flow { display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+    .pp-line { display: flex; align-items: baseline; gap: 8px; }
+    .pp-line .sign { font-weight: 800; color: var(--ink-muted); }
+    .pp-panel.good .pp-line .sign { color: var(--accent-dark); }
+    .pp-eq {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+    }
+    .pp-panel.bad .pp-eq { color: var(--ink-muted); }
+    .pp-panel.good .pp-eq { color: var(--accent-dark); }
+    .pp-note { font-size: 13px; color: var(--ink-muted); margin-top: 8px; line-height: 1.6; }
+    .pp-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+    .pp-note-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .pp-note-box strong { display: block; font-size: 14px; color: var(--accent-dark); margin-bottom: 4px; }
+
+    /* 5가지 원칙 */
+    .promise-list { display: flex; flex-direction: column; gap: 10px; }
+    .promise-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .promise-num {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .promise-item h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .promise-item p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.62; }
+    @media (max-width: 480px) {
+      .promise-item { gap: 12px; padding: 16px; }
+      .promise-num { width: 32px; height: 32px; font-size: 12.5px; }
+    }
+
+    /* 유의사항 */
+    .notice-list { display: flex; flex-direction: column; gap: 10px; }
+    .notice-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--warn-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .notice-item .n { flex: 0 0 auto; font-weight: 800; color: var(--accent-dark); }
+
+    /* 24시간 상담 · 사업자 정보 */
+    .contact { margin-top: 44px; scroll-margin-top: 120px; }
+    .contact-card {
+      background: #1d2b3a;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(29, 43, 58, 0.18);
+    }
+    .contact-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e8cfa8;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .contact-title {
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .contact-desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.65; margin-bottom: 16px; }
+    .contact-tel {
+      display: inline-block;
+      font-size: clamp(23px, 3.6vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+    .contact-btn {
+      display: block;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .contact-btn.tel { background: #ffffff; color: #1d2b3a; }
+    .contact-btn.kakao { background: #fee500; color: #3c1e1e; }
+    .contact-hint { font-size: 12.5px; color: rgba(255, 255, 255, 0.6); text-align: center; margin-top: 2px; }
+    @media (max-width: 720px) {
+      .contact-card { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+    }
+    .biz-info {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.9;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .biz-info strong { color: var(--ink); font-weight: 700; }
+    .biz-info a { color: var(--accent-dark); text-decoration: none; }
+
     footer {
       padding: 24px 0 20px;
       border-top: 1px solid var(--line);
@@ -584,24 +743,122 @@
       </div>
 
       <h2 class="sec-title serif">유가족이 가장 불안해하시는 세 가지</h2>
-      <p class="sec-sub">경황없는 틈을 탄 관행 대신, 약속장례는 세 가지 원칙을 지킵니다.</p>
+      <p class="sec-sub">경황없는 틈을 탄 관행 대신, 약속장례는 이 세 가지를 먼저 살핍니다.</p>
       <div class="grid-3">
         <article class="card">
-          <div class="card-num">원칙 01 · 불필요한 권유 없음</div>
+          <div class="card-num">걱정 01 · 불필요한 권유</div>
           <h3>상황에 꼭 맞는 진행만</h3>
           <p>조문객이 많지 않거나 간소한 가족장을 원하시면, 비싼 빈소나 고가 용품을 권하지 않고 무빈소·실속 진행으로 안내합니다.</p>
         </article>
         <article class="card">
-          <div class="card-num">원칙 02 · 투명한 비용 구조</div>
+          <div class="card-num">걱정 02 · 불투명한 비용 구조</div>
           <h3>시설 실비와 진행비 분리</h3>
           <p>장례식장·안치실·화장장 비용에 대행 마진을 붙이지 않습니다. 시설에는 실비만 내시고, 저에게는 진행비만 주시면 됩니다.</p>
         </article>
         <article class="card">
-          <div class="card-num">원칙 03 · 부당 추가금 0원</div>
+          <div class="card-num">걱정 03 · 부당한 추가금</div>
           <h3>노잣돈·수고비 절대 없음</h3>
           <p>사전 안내드린 진행비 외에 노잣돈·수고비·미사용 품목 강매를 하지 않으며, 100% 장례 후 정산합니다.</p>
         </article>
       </div>
+
+      <section class="block-gap" aria-label="추가금 없는 가격 원칙">
+        <h2 class="sec-title serif">가격의 원칙 — 처음 안내한 금액이 곧 최종 정산 금액입니다</h2>
+        <p class="sec-sub">장례비용에서 가장 무서운 것은 처음 들은 금액이 아니라, 나중에 붙는 예상 밖의 추가비용입니다.</p>
+        <div class="price-principle">
+          <div class="pp-panel bad">
+            <div class="pp-label">이런 걱정, 있으셨나요?</div>
+            <div class="pp-flow">
+              <div class="pp-line">처음 안내받은 금액</div>
+              <div class="pp-line"><span class="sign">+</span> 예상하지 못한 추가비용</div>
+              <div class="pp-line"><span class="sign">+</span> 현장에서 달라진 품목 금액</div>
+            </div>
+            <div class="pp-eq">처음 안내한 금액 ≠ 최종 정산 금액</div>
+            <p class="pp-note">정산서를 받고 나서야 늘어난 금액을 알게 되는 진행 방식입니다.</p>
+          </div>
+          <div class="pp-panel good">
+            <div class="pp-label">약속장례의 가격 원칙</div>
+            <div class="pp-flow">
+              <div class="pp-line">처음 안내한 금액</div>
+              <div class="pp-line"><span class="sign">=</span> 최종 정산 금액</div>
+            </div>
+            <div class="pp-eq">약속한 범위 안에서는 추가금이 없습니다</div>
+            <p class="pp-note">더해서 만드는 가격이 아니라, 처음부터 정확하게 안내한 가격으로 정산합니다.</p>
+          </div>
+        </div>
+        <div class="pp-notes">
+          <div class="pp-note-box">
+            <strong>사용하지 않은 품목은 100% 공제합니다</strong>
+            실제로 쓰지 않은 관·수의·제단·음식 등은 정산에서 그대로 빼고 청구하지 않습니다.
+          </div>
+          <div class="pp-note-box">
+            <strong>장례식장 직접 결제 항목은 별도입니다</strong>
+            장례식장 시설 사용료·음식·제단 등 장례식장에 직접 내시는 항목은 진행비에 포함되지 않습니다.
+            시설에 실비로 직접 납부하시고, 저에게는 진행비만 주시면 됩니다.
+          </div>
+        </div>
+      </section>
+
+      <section class="block-gap" aria-label="약속장례의 5가지 원칙">
+        <h2 class="sec-title serif">약속장례의 5가지 원칙</h2>
+        <p class="sec-sub">상담부터 정산·사후 안내까지, 상황이 어려울수록 바꾸지 않는 다섯 가지 기준입니다.</p>
+        <div class="promise-list">
+          <div class="promise-item">
+            <span class="promise-num">01</span>
+            <div>
+              <h3>추가 상품을 강요하지 않습니다</h3>
+              <p>필요하지 않은 상품이나 서비스의 추가 구매를 권유하거나 강요하지 않습니다. 상황에 꼭 맞는 진행만 안내합니다.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">02</span>
+            <div>
+              <h3>처음 안내한 금액을 임의로 변경하지 않습니다</h3>
+              <p>약속한 진행 범위 안에서는 장례 도중 임의의 추가 금액을 요구하지 않습니다.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">03</span>
+            <div>
+              <h3>상담과 현장의 가격을 다르게 안내하지 않습니다</h3>
+              <p>전화 상담에서 안내드린 품목별 금액을 현장에서도 그대로 적용합니다.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">04</span>
+            <div>
+              <h3>맞춤 장례라고 개별 품목 가격을 높이지 않습니다</h3>
+              <p>무빈소·가족장처럼 필요한 품목만 고르셔도 동일한 기준의 품목 가격을 적용합니다.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">05</span>
+            <div>
+              <h3>장례가 끝난 뒤에도 책임을 다합니다</h3>
+              <p>정산이 끝난 뒤에도 사망신고·장제급여 등 사후 행정 안내를 챙기고, 연락을 피하거나 응대를 소홀히 하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block-gap" aria-label="유의사항">
+        <h2 class="sec-title serif">꼭 미리 알려드리는 유의사항</h2>
+        <p class="sec-sub">아래 세 가지 경우에만 별도 비용이 발생할 수 있습니다. 그 밖의 추가금은 없습니다.</p>
+        <div class="notice-list">
+          <div class="notice-item">
+            <span class="n">1</span>
+            <div>표준 일정(일반 3일장 · 무빈소 1박 2일)보다 장례 일정이 연장되면 추가 비용이 발생할 수 있습니다.</div>
+          </div>
+          <div class="notice-item">
+            <span class="n">2</span>
+            <div>장례 접수 후 장례지도사가 현장에 출동한 뒤 취소하시는 경우, 최소한의 출동 실비가 청구됩니다.</div>
+          </div>
+          <div class="notice-item">
+            <span class="n">3</span>
+            <div>의료기관 밖(자택 등)에서 임종하시어 의사 왕진·사망 확인(검안)이 필요한 경우, 왕진비·검안비·서류 발급비가 별도로 발생할 수 있습니다.</div>
+          </div>
+        </div>
+      </section>
 
       <section class="director-card" aria-label="장례지도사 인사말">
         <div class="director-photo">
@@ -688,6 +945,9 @@
               </ul>
             </div>
           </div>
+          <p class="pp-note" style="margin-top:14px;">
+            표준 일정(3일장·무빈소 1박 2일) 연장, 현장 출동 후 취소, 자택 임종 시 왕진·검안 등은 별도 실비가 발생할 수 있습니다.
+          </p>
         </div>
       </div>
 
@@ -972,10 +1232,34 @@
       </div>
     </div>
 
+    <section class="contact" id="contact" aria-label="24시간 장례상담 및 사업자 정보">
+      <div class="contact-card">
+        <div>
+          <span class="contact-eyebrow">24시간 장례상담 · 연중무휴 365일</span>
+          <h2 class="serif contact-title">작은 고민도 편하게, 지금 전화하세요</h2>
+          <p class="contact-desc">
+            임종 직후든 한밤중이든, 전화 주시면 30년 장례를 이어온 장례지도사가 바로 상담합니다.
+            상담만 받고 다른 사람이 현장에 나가는 일은 없습니다.
+          </p>
+          <a class="contact-tel" href="tel:01044401112">010-4440-1112</a>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-btn tel" href="tel:01044401112">전화로 바로 상담하기</a>
+          <a class="contact-btn kakao" href="https://pf.kakao.com/_xcxageX" target="_blank" rel="noopener">카카오톡 채널로 상담</a>
+          <p class="contact-hint">24시간 연중무휴 · 선결제 없음 · 장례 후 정산</p>
+        </div>
+      </div>
+      <div class="biz-info">
+        <div><strong>상호</strong> 약속장례 &nbsp;·&nbsp; <strong>대표자</strong> 강일구 &nbsp;·&nbsp; <strong>사업자등록번호</strong> 280-96-01758</div>
+        <div><strong>주소</strong> 부산광역시 해운대구 해운대로 601, B동 508호 (우동, 에이치스위트 해운대)</div>
+        <div><strong>24시간 상담</strong> <a href="tel:01044401112">010-4440-1112</a> &nbsp;·&nbsp; <strong>카카오톡</strong> <a href="https://pf.kakao.com/_xcxageX" target="_blank" rel="noopener">채널 바로가기</a></div>
+      </div>
+    </section>
+
     <footer>
-      <strong>후불 약속장례 (편안한꿈상조)</strong><br />
-      부산 · 경남 · 울산 · 대구 전 지역 상담 가능 · 직통 전화 010-4440-1112<br />
-      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a>
+      <strong>약속장례</strong> · 30년 장례를 이어온 장례지도사 직통 상담<br />
+      부산 · 경남 · 울산 · 대구 전 지역 출동 · 직통 전화 <a href="tel:01044401112" style="color:var(--accent-dark);">010-4440-1112</a><br />
+      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a> (후불 약속장례 · 편안한꿈상조)
     </footer>
   </main>
 
