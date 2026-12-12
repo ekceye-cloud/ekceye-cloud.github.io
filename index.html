@@ -55,65 +55,65 @@
     .serif { font-family: "Hahmlet", "Pretendard", Georgia, serif; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-    /* 상단 헤더 & 카테고리 네비 */
+    /* 상단 헤더 & 카테고리 네비 — PC 한 줄 넓은 헤더 */
     header {
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
-      background: var(--bg);
+      box-shadow: 0 2px 10px rgba(30, 36, 43, 0.04);
       position: sticky;
       top: 0;
       z-index: 20;
     }
-    .header-inner {
+    .wrap.header-inner {
+      max-width: 1140px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 56px;
-      gap: 12px;
+      gap: 18px;
+      height: 88px;
     }
+    /* 왼쪽 · 로고 + 상호 */
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
+      gap: 11px;
       flex-shrink: 0;
-    }
-    .header-tel {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       text-decoration: none;
-      background: var(--navy);
-      color: var(--navy-ink);
-      font-size: 13px;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .brand-en {
+      font-size: 10px;
       font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
+      letter-spacing: 0.2em;
+      color: var(--ink-muted);
+      margin-top: 4px;
     }
-
-    .nav-bar {
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-    }
+    /* 가운데 · 6개 카테고리 탭 */
     .nav-scroll {
       display: flex;
-      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex: 1 1 auto;
+      min-width: 0;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 8px 0;
-      min-width: 0;
+      padding: 0;
     }
     .nav-scroll::-webkit-scrollbar { display: none; }
     .nav-tab {
@@ -121,17 +121,67 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
-      padding: 8px 14px;
+      letter-spacing: -0.01em;
+      padding: 9px 13px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
+    .nav-tab:hover { color: var(--ink); background: var(--surface-soft); }
     .nav-tab.active {
       background: var(--navy);
       color: var(--navy-ink);
+    }
+    /* 오른쪽 · 24시 상담 */
+    .header-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--navy);
+      color: var(--navy-ink);
+      padding: 9px 16px 9px 13px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .header-tel svg { flex-shrink: 0; }
+    .tel-full { display: flex; flex-direction: column; line-height: 1.15; }
+    .tel-k { font-size: 10.5px; font-weight: 600; opacity: 0.82; letter-spacing: 0.02em; }
+    .tel-v { font-size: 15px; font-weight: 800; letter-spacing: 0.01em; }
+    .tel-compact { display: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+
+    /* 좁은 화면 — 1행 로고+상호 / 24시 상담, 2행 메뉴 가로 스크롤 */
+    @media (max-width: 1080px) {
+      .wrap.header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 0;
+        padding-top: 10px;
+      }
+      .brand { margin-right: auto; }
+      .nav-scroll {
+        order: 3;
+        width: calc(100% + 40px);
+        margin: 10px -20px 0;
+        padding: 9px 20px;
+        border-top: 1px solid var(--line);
+        justify-content: flex-start;
+        gap: 4px;
+      }
+      .nav-tab { font-size: 14px; padding: 8px 12px; }
+    }
+    @media (max-width: 720px) {
+      .brand-logo { width: 40px; height: 40px; border-radius: 9px; }
+      .brand-name { font-size: 18px; }
+      .brand-en { font-size: 9px; margin-top: 3px; }
+      .header-tel { padding: 9px 14px; gap: 7px; }
+      .tel-full { display: none; }
+      .tel-compact { display: inline; }
+      .nav-tab { font-size: 13.5px; }
     }
 
     /* 카테고리 패널 */
@@ -697,26 +747,32 @@
 <body>
   <header>
     <div class="wrap header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+      <a class="brand" href="#" data-go-tab="home" aria-label="약속장례 홈으로">
+        <img class="brand-logo" src="logo.png" alt="약속장례 로고" width="46" height="46" />
+        <span class="brand-text">
+          <span class="brand-name serif">약속장례</span>
+          <span class="brand-en">PROMISE U</span>
         </span>
-        <span class="serif">후불 약속장례</span>
-      </div>
-      <a class="header-tel" href="tel:01044401112">24시 직통 상담</a>
-    </div>
-    <nav class="nav-bar" aria-label="카테고리 메뉴">
-      <div class="wrap nav-scroll" id="navTabs">
+      </a>
+      <nav class="nav-scroll" id="navTabs" aria-label="카테고리 메뉴">
         <button type="button" class="nav-tab active" data-tab="home">홈 · 약속</button>
         <button type="button" class="nav-tab" data-tab="cost">상품 · 비용</button>
         <button type="button" class="nav-tab" data-tab="basic">기초수급자 안내</button>
         <button type="button" class="nav-tab" data-tab="steps">진행 절차</button>
         <button type="button" class="nav-tab" data-tab="reviews">현장 사례 · 후기</button>
         <button type="button" class="nav-tab" data-tab="faq">자주 묻는 질문</button>
-      </div>
-    </nav>
+      </nav>
+      <a class="header-tel" href="tel:01044401112">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="tel-full">
+          <span class="tel-k">24시 상담</span>
+          <span class="tel-v">010-4440-1112</span>
+        </span>
+        <span class="tel-compact">24시 직통 상담</span>
+      </a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -1293,7 +1349,10 @@
     });
 
     document.querySelectorAll("[data-go-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.goTab));
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab(btn.dataset.goTab);
+      });
     });
 
     const DATA = {
