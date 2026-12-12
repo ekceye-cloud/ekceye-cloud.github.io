@@ -594,6 +594,27 @@
     .blog-more-text { font-size: 14px; color: var(--ink-muted); }
     .blog-more-text strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
     .blog-more-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .blog-links {
+      flex: 1 1 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .blog-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 15px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .blog-link:hover { border-color: var(--accent); background: var(--surface); }
+    .blog-link-k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent-dark); }
+    .blog-link-t { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .blog-link-u { font-size: 11px; color: var(--ink-muted); word-break: break-all; line-height: 1.4; }
 
     /* 가격의 원칙 */
     .price-principle { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1294,8 +1315,19 @@
           blog.naver.com/promise_rio
         </p>
         <div class="blog-more-actions">
-          <a class="btn-secondary" href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener">블로그 전체 보기 →</a>
           <a class="btn-primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
+        </div>
+        <div class="blog-links">
+          <a class="blog-link" href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener">
+            <span class="blog-link-k">대표 블로그</span>
+            <span class="blog-link-t">후불 약속장례 블로그 →</span>
+            <span class="blog-link-u">blog.naver.com/promise_rio</span>
+          </a>
+          <a class="blog-link" href="https://blog.naver.com/promise_dream" target="_blank" rel="noopener">
+            <span class="blog-link-k">팀 기록</span>
+            <span class="blog-link-t">팀 현장 기록 블로그 →</span>
+            <span class="blog-link-u">blog.naver.com/promise_dream</span>
+          </a>
         </div>
       </div>
     </div>
