@@ -22,7 +22,7 @@
       "telephone": "+82-10-4440-1112",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "해운대로 601, B동 508호",
+        "streetAddress": "해운대로 601, B동",
         "addressLocality": "해운대구, 부산광역시",
         "addressCountry": "KR"
       }
@@ -244,7 +244,7 @@
     .tab-panel.active { display: block; }
 
     /* 히어로 */
-    .hero { padding-top: 24px; }
+    .hero { padding-top: 36px; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -255,10 +255,10 @@
     }
     .hero-copy { min-width: 0; }
     @media (max-width: 720px) {
-      .hero { padding-top: 4px; }
+      .hero { padding-top: 18px; }
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero h1 br { display: none; }
-      .hero .hero-kicker { font-size: 13.5px; letter-spacing: 0.06em; margin-bottom: 8px; }
+      .hero .hero-kicker { font-size: 16px; letter-spacing: 0.04em; margin-bottom: 14px; }
       .hero .hero-region { font-size: 11.5px; margin-top: 12px; }
     }
     .hero-visual {
@@ -330,11 +330,11 @@
     }
     .hero .hero-kicker {
       display: block;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--brand-gold);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .hero .hero-region {
       font-size: 12.5px;
@@ -804,6 +804,8 @@
     .biz-info .nowrap { white-space: nowrap; }
     .biz-info strong { color: var(--ink); font-weight: 700; }
     .biz-info a { color: var(--accent-dark); text-decoration: none; }
+    /* 사업자 정보는 첫 화면(홈 · 약속)에서만 보인다 */
+    body:not([data-tab="home"]) .biz-info { display: none; }
 
     footer {
       padding: 24px 0 20px;
@@ -844,7 +846,7 @@
     }
   </style>
 </head>
-<body>
+<body data-tab="home">
   <header>
     <div class="wrap header-inner">
       <a class="brand" href="#" data-go-tab="home" aria-label="약속장례 홈으로">
@@ -1405,7 +1407,7 @@
       </div>
     </div>
 
-    <section class="contact" id="contact" aria-label="24시간 장례상담 및 사업자 정보">
+    <section class="contact" id="contact" aria-label="24시간 장례상담">
       <div class="contact-card">
         <div>
           <span class="contact-eyebrow">24시간 장례상담 · 연중무휴 365일</span>
@@ -1424,7 +1426,7 @@
       </div>
       <div class="biz-info">
         <div><strong>상호</strong> 약속장례 &nbsp;·&nbsp; <strong>대표자</strong> 강일구 &nbsp;·&nbsp; <strong>사업자등록번호</strong> <span class="nowrap">280-96-01758</span></div>
-        <div><strong>주소</strong> 부산광역시 해운대구 해운대로 601, B동 508호 (우동, 에이치스위트 해운대)</div>
+        <div><strong>주소</strong> 부산광역시 해운대구 해운대로 601, B동 (우동, 에이치스위트 해운대)</div>
         <div><strong>24시간 상담</strong> <a href="tel:01044401112"><span class="nowrap">010-4440-1112</span></a> &nbsp;·&nbsp; <strong>카카오톡</strong> <a href="https://pf.kakao.com/_xcxageX" target="_blank" rel="noopener">채널 바로가기</a></div>
       </div>
     </section>
@@ -1448,6 +1450,7 @@
 
   <script>
     function switchTab(tabId) {
+      document.body.dataset.tab = tabId;
       document.querySelectorAll("#navTabs .nav-tab").forEach((t) => {
         t.classList.toggle("active", t.dataset.tab === tabId);
       });
