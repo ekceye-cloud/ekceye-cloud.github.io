@@ -649,7 +649,9 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      word-break: keep-all;
     }
+    .biz-info .nowrap { white-space: nowrap; }
     .biz-info strong { color: var(--ink); font-weight: 700; }
     .biz-info a { color: var(--accent-dark); text-decoration: none; }
 
@@ -1250,9 +1252,9 @@
         </div>
       </div>
       <div class="biz-info">
-        <div><strong>상호</strong> 약속장례 &nbsp;·&nbsp; <strong>대표자</strong> 강일구 &nbsp;·&nbsp; <strong>사업자등록번호</strong> 280-96-01758</div>
+        <div><strong>상호</strong> 약속장례 &nbsp;·&nbsp; <strong>대표자</strong> 강일구 &nbsp;·&nbsp; <strong>사업자등록번호</strong> <span class="nowrap">280-96-01758</span></div>
         <div><strong>주소</strong> 부산광역시 해운대구 해운대로 601, B동 508호 (우동, 에이치스위트 해운대)</div>
-        <div><strong>24시간 상담</strong> <a href="tel:01044401112">010-4440-1112</a> &nbsp;·&nbsp; <strong>카카오톡</strong> <a href="https://pf.kakao.com/_xcxageX" target="_blank" rel="noopener">채널 바로가기</a></div>
+        <div><strong>24시간 상담</strong> <a href="tel:01044401112"><span class="nowrap">010-4440-1112</span></a> &nbsp;·&nbsp; <strong>카카오톡</strong> <a href="https://pf.kakao.com/_xcxageX" target="_blank" rel="noopener">채널 바로가기</a></div>
       </div>
     </section>
 
