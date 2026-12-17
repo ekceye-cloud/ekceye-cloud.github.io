@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://xn--wh1b80i7xf1vk.com/sitemap.xml
