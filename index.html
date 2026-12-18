@@ -505,10 +505,39 @@
       letter-spacing: 0.06em;
       margin: 0;
     }
+    /* 영상 장면과 함께 부드럽게 바뀌는 감성 글귀 */
+    .hero-full .hero-quote {
+      position: relative;
+      height: 3.15em;
+      font-size: clamp(18px, 2.1vw, 24px);
+      font-weight: 700;
+      line-height: 1.58;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 16px;
+      max-width: 760px;
+      word-break: keep-all;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    }
+    .hero-quote-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(calc(-50% + 10px));
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      pointer-events: none;
+    }
+    .hero-quote-line.active {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
     @media (max-width: 720px) {
       .hero-full { min-height: 560px; }
       .hero-inner { padding: 56px 20px 52px; }
       .hero-full h1 { font-size: 26px; margin-bottom: 12px; }
+      .hero-full .hero-quote { font-size: 17px; height: 3.3em; margin-bottom: 10px; }
       .hero-full .hero-desc { font-size: 14.5px; }
       .hero-full .hero-notice-line { font-size: 13px; margin-bottom: 20px; }
       .hero-full .btn-primary, .hero-full .btn-secondary { width: 100%; padding: 13px 16px; }
@@ -1078,6 +1107,11 @@
         <div class="hero-inner">
           <span class="hero-eyebrow">30년 장례를 이어온</span>
           <h1>숨김없이 정직하게,<br />늘빛장례가 처음부터 끝까지 함께합니다.</h1>
+          <p class="hero-quote" id="heroQuote">
+            <span class="hero-quote-line active" aria-hidden="false">늘 변함없이 비추는 빛처럼,<br />가장 막막한 순간 곁을 지킵니다.</span>
+            <span class="hero-quote-line" aria-hidden="true">숲을 비추는 따스한 햇살처럼,<br />고단한 마음을 조용히 어루만집니다.</span>
+            <span class="hero-quote-line" aria-hidden="true">30년 장례를 이어온 진심으로,<br />마지막 길까지 정직하게 모십니다.</span>
+          </p>
           <p class="hero-desc">
             일반 2·3일장부터 무빈소까지, 상황에 꼭 맞는 장례를 정직한 진행비로 안내합니다.
             첫 상담부터 발인·화장·사후 행정까지 장례지도사가 직접 곁에서 모십니다.
@@ -1743,6 +1777,40 @@
         btn.parentElement.classList.toggle("open");
       });
     });
+
+    // 배경 영상 장면(0~5초 바다·윤슬 / 5~9초 햇살 숲 / 9~14초 흰 국화 들밭)에 맞춰 히어로 글귀를 부드럽게 전환
+    const heroVideo = document.querySelector(".hero-video");
+    const heroQuoteLines = Array.from(document.querySelectorAll("#heroQuote .hero-quote-line"));
+    let currentQuote = 0;
+
+    function setHeroQuote(index) {
+      if (index === currentQuote) return;
+      currentQuote = index;
+      heroQuoteLines.forEach((line, i) => {
+        const on = i === index;
+        line.classList.toggle("active", on);
+        line.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+    }
+
+    function syncHeroQuote() {
+      if (!heroVideo || heroQuoteLines.length < 3) return;
+      const t = heroVideo.currentTime;
+      setHeroQuote(t >= 9 ? 2 : t >= 5 ? 1 : 0);
+    }
+
+    if (heroVideo && heroQuoteLines.length > 1) {
+      heroVideo.addEventListener("timeupdate", syncHeroQuote);
+      heroVideo.addEventListener("seeked", syncHeroQuote);
+      heroVideo.addEventListener("play", syncHeroQuote);
+      syncHeroQuote();
+      // 자동재생이 막힌 환경에서도 4.5초 간격으로 3개 글귀가 순환하도록 보완
+      setInterval(() => {
+        if (heroVideo.paused && !heroVideo.ended) {
+          setHeroQuote((currentQuote + 1) % heroQuoteLines.length);
+        }
+      }, 4500);
+    }
 
     renderCalc();
   </script>
