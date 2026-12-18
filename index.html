@@ -491,6 +491,64 @@
       margin: 6px 0 8px;
     }
 
+    /* 장례 형태 · 지원 탭 — 일반 2·3일장 + 무빈소·기초수급자 균형 안내 */
+    .type-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .type-banner .big-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 6px 0 8px;
+    }
+    .type-banner .type-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.7; }
+    .type-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .type-points li {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .support-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .support-card .big-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 6px 0 8px;
+    }
+    .support-card p { font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
+    .sub-heading {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 6px 0 12px;
+    }
+
     /* 진행 순서 */
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
     .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
@@ -870,7 +928,7 @@
       <nav class="nav-scroll" id="navTabs" aria-label="카테고리 메뉴">
         <button type="button" class="nav-tab active" data-tab="home">홈 · 늘빛</button>
         <button type="button" class="nav-tab" data-tab="cost">상품 · 비용</button>
-        <button type="button" class="nav-tab" data-tab="basic">기초수급자 안내</button>
+        <button type="button" class="nav-tab" data-tab="basic">장례 형태 · 지원</button>
         <button type="button" class="nav-tab" data-tab="steps">진행 절차</button>
         <button type="button" class="nav-tab" data-tab="reviews">현장 사례 · 후기</button>
         <button type="button" class="nav-tab" data-tab="faq">자주 묻는 질문</button>
@@ -898,7 +956,7 @@
           <div class="hero-copy">
             <div class="hero-notice">
               <strong>임종 직후 첫 전화 안내:</strong> 병원이나 장례식장에 먼저 연락하시기 전에 전화 주시면,
-              불필요한 빈소·용품 비용 없이 상황에 꼭 맞는 장례식장과 진행 방식을 바로 안내해 드립니다.
+              일반 2·3일장부터 무빈소까지 상황에 꼭 맞는 장례식장과 진행 방식을 바로 안내해 드립니다.
             </div>
             <div class="hero-actions" style="margin-bottom:0;">
               <a class="btn-primary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
@@ -918,7 +976,7 @@
         <article class="card">
           <div class="card-num">걱정 01 · 불필요한 권유</div>
           <h3>상황에 꼭 맞는 진행만</h3>
-          <p>조문객이 많지 않거나 간소한 가족장을 원하시면, 비싼 빈소나 고가 용품을 권하지 않고 무빈소·실속 진행으로 안내합니다.</p>
+          <p>조문객을 많이 모시는 일반 3일장부터 가족만 모시는 2일장(가족장), 빈소 없이 간소하게 모시는 무빈소까지 — 상황에 맞는 진행 방식을 정직하게 안내하고, 필요 없는 빈소나 고가 용품을 권하지 않습니다.</p>
         </article>
         <article class="card">
           <div class="card-num">걱정 02 · 불투명한 비용 구조</div>
@@ -1072,9 +1130,9 @@
         <div class="calc-group">
           <span class="calc-label">1. 장례 형태 선택</span>
           <div class="chip-row" id="typeChips">
-            <button type="button" class="chip active" data-type="mubinso">무빈소 장례 (조문 없는 가족장)</button>
+            <button type="button" class="chip active" data-type="general">일반 2·3일장 (빈소 진행)</button>
+            <button type="button" class="chip" data-type="mubinso">무빈소 장례 (조문 없는 가족장)</button>
             <button type="button" class="chip" data-type="basic">기초생활수급자 무빈소</button>
-            <button type="button" class="chip" data-type="general">일반 3일장 (빈소 진행)</button>
           </div>
         </div>
 
@@ -1089,11 +1147,11 @@
 
         <div class="result-panel">
           <div class="result-top">
-            <span class="result-title" id="resLabel">무빈소 장례 · 장례지도사 진행비</span>
-            <span class="result-price" id="resPrice">100만 ~ 120만 원</span>
+            <span class="result-title" id="resLabel">일반 2·3일장 · 장례지도사 진행비</span>
+            <span class="result-price" id="resPrice">200만 원대 (상담 후 확정)</span>
           </div>
           <p class="result-desc" id="resDesc">
-            빈소를 차리지 않고 안치·입관·발인·화장까지 간소하게 모시는 방식입니다. (부산 전 지역 출동 가능)
+            조문객을 모시는 일반 3일장과 가족 중심의 2일장(가족장) 기준이며, 빈소 규모와 요청 사항에 따라 상담 시 투명하게 안내해 드립니다. (부산 전 지역 출동 가능)
           </p>
           <div class="split-lists">
             <div class="list-box">
@@ -1111,12 +1169,12 @@
                 <li>• 장례식장 안치실·빈소 사용료</li>
                 <li>• 화장장 사용료 (관내/관외 기준 상이)</li>
                 <li>• 관·수의 등 선택 용품 및 식대</li>
-                <li>• 기초수급자 장제급여 80만 원 별도 지원</li>
               </ul>
             </div>
           </div>
           <p class="pp-note" style="margin-top:14px;">
-            표준 일정(3일장·무빈소 1박 2일) 연장, 현장 출동 후 취소, 자택 임종 시 왕진·검안 등은 별도 실비가 발생할 수 있습니다.
+            기초생활수급자이신 경우 장제급여 80만 원을 지원받으시면 무빈소 진행 기준 실부담은 20~40만 원입니다.
+            표준 일정(일반 3일장·무빈소 1박 2일) 연장, 현장 출동 후 취소, 자택 임종 시 왕진·검안 등은 별도 실비가 발생할 수 있습니다.
           </p>
         </div>
       </div>
@@ -1141,7 +1199,7 @@
               </tr>
               <tr>
                 <td>비용 구조</td>
-                <td class="highlight">무빈소 100~120만 · 수급자 실부담 20~40만</td>
+                <td class="highlight">일반 2·3일장 200만 원대 · 무빈소 100~120만<br />(기초수급자 장제급여 80만 원 차감 후 실부담 20~40만)</td>
                 <td>패키지 300~500만 원대 + 추가 옵션</td>
               </tr>
               <tr>
@@ -1160,18 +1218,43 @@
       </div>
     </div>
 
-    <!-- 3. 기초수급자 안내 -->
+    <!-- 3. 장례 형태 · 지원 -->
     <div class="tab-panel" id="panel-basic">
-      <div class="highlight-banner">
-        <span class="eyebrow" style="margin-bottom:8px;">기초생활수급자 장례 지원</span>
-        <h2 class="sec-title serif">장제급여 80만 원 차감 후 실제 부담</h2>
-        <div class="big-num">실부담 20만 ~ 40만 원</div>
-        <p style="font-size:14px; color:var(--ink-muted);">
-          무빈소 장례 진행비(100~120만 원)에서 정부 장제급여 80만 원을 지원받으시면,
-          유가족분께서 실질적으로 부담하시는 진행비는 20~40만 원 수준입니다.
-        </p>
-      </div>
+      <span class="eyebrow">장례 형태 · 지원</span>
+      <h2 class="sec-title serif">일반 2·3일장이 기본, 무빈소·기초수급자 지원도 함께</h2>
+      <p class="sec-sub">조문객을 모시는 일반 3일장·2일장(가족장)을 기본으로, 장례 형태에 따라 무빈소·기초수급자 지원까지 상황에 맞게 안내합니다.</p>
 
+      <section class="type-banner" aria-label="일반 3일장 · 2일장(가족장)">
+        <span class="eyebrow" style="margin-bottom:8px;">기본 장례 · 빈소 진행</span>
+        <h3 class="sec-title serif">일반 3일장 · 2일장(가족장)</h3>
+        <div class="big-num">진행비 200만 원대</div>
+        <p class="type-desc">
+          장례식장 빈소를 차리고 조문객을 맞이하며 입관·발인·화장까지 모시는 일반 3일장, 가족 중심으로 이틀 일정을 모시는 2일장(가족장)입니다.
+          빈소 규모와 조문객 수, 요청 사항에 따라 상담 시 투명하게 안내해 드립니다.
+        </p>
+        <ul class="type-points">
+          <li>빈소 · 안치실 배정 및 조문객 맞이 안내</li>
+          <li>입관 예식 진행, 발인 · 화장장 동행</li>
+          <li>사망신고 · 장제급여 등 사후 행정 안내</li>
+        </ul>
+      </section>
+
+      <section class="support-grid" aria-label="무빈소 장례와 기초생활수급자 지원">
+        <div class="support-card">
+          <span class="eyebrow" style="margin-bottom:8px;">조문 없는 가족장</span>
+          <h3 class="sec-title serif">무빈소 장례</h3>
+          <div class="big-num">100만 ~ 120만 원</div>
+          <p>빈소를 차리지 않고 안치·입관·발인·화장까지 간소하게 모시는 방식입니다. 가까운 가족만 모시고 조용히 보내드리고 싶을 때 알맞습니다.</p>
+        </div>
+        <div class="support-card">
+          <span class="eyebrow" style="margin-bottom:8px;">기초생활수급자 장례 지원</span>
+          <h3 class="sec-title serif">장제급여 80만 원 차감 후 실제 부담</h3>
+          <div class="big-num">실부담 20만 ~ 40만 원</div>
+          <p>무빈소 장례 진행비(100~120만 원)에서 정부 장제급여 80만 원을 지원받으시면, 유가족분께서 실질적으로 부담하시는 진행비는 20~40만 원 수준입니다.</p>
+        </div>
+      </section>
+
+      <h3 class="sub-heading serif">기초생활수급자 장제급여 안내</h3>
       <div class="grid-3">
         <article class="card">
           <div class="card-num">지원 대상</div>
@@ -1480,6 +1563,11 @@
     });
 
     const DATA = {
+      general: {
+        label: "일반 2·3일장 · 장례지도사 진행비",
+        price: "200만 원대 (상담 후 확정)",
+        desc: "조문객을 모시는 일반 3일장과 가족 중심의 2일장(가족장) 기준이며, 빈소 규모와 요청 사항에 따라 상담 시 투명하게 안내해 드립니다."
+      },
       mubinso: {
         label: "무빈소 장례 · 장례지도사 진행비",
         price: "100만 ~ 120만 원",
@@ -1489,11 +1577,6 @@
         label: "기초생활수급자 무빈소 · 장제급여 80만 원 차감 후 실부담",
         price: "실부담 20만 ~ 40만 원",
         desc: "무빈소 진행비 100~120만 원에서 정부 장제급여 80만 원을 차감한 실질 부담 기준입니다."
-      },
-      general: {
-        label: "일반 3일장 · 장례지도사 진행비",
-        price: "200만 원대 (상담 후 확정)",
-        desc: "조문객을 모시는 일반 3일장 기준이며, 빈소 규모와 요청 사항에 따라 상담 시 투명하게 안내해 드립니다."
       }
     };
 
@@ -1503,7 +1586,7 @@
       other: "울산·대구 지역 출동 가능 (거리·일정 사전 안내)"
     };
 
-    let currentType = "mubinso";
+    let currentType = "general";
     let currentRegion = "busan";
 
     function renderCalc() {
@@ -1536,6 +1619,8 @@
         btn.parentElement.classList.toggle("open");
       });
     });
+
+    renderCalc();
   </script>
 </body>
 </html>
