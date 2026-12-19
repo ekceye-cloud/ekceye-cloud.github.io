@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://xn--wh1b80i7xf1vk.com/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
-  <link rel="preload" as="image" href="hero-poster.jpg?v=2" type="image/jpeg" fetchpriority="high" />
+  <link rel="preload" as="image" href="hero-poster.jpg?v=3" type="image/jpeg" fetchpriority="high" />
   <title>늘빛장례 | 30년 장례를 이어온 후불제 장례지도사 직통</title>
   <meta name="description" content="30년 장례를 이어온 후불 늘빛장례. 부산·경남·울산·대구 24시 직통 상담, 추가금 없는 가격 원칙과 미사용 품목 100% 공제, 장례지도사 진행비만 받는 정직한 장례." />
   <meta property="og:type" content="website" />
@@ -418,7 +418,7 @@
       align-items: center;
       justify-content: flex-start;
       overflow: hidden;
-      background: #0f1723 url("hero-poster.jpg?v=2") center / cover no-repeat;
+      background: #0f1723 url("hero-poster.jpg?v=3") center / cover no-repeat;
     }
     .hero-video {
       position: absolute;
@@ -586,9 +586,6 @@
       .hero-info .hero-desc { font-size: 14.5px; }
       .hero-info .hero-notice-line { font-size: 13.5px; margin-bottom: 18px; }
       .hero-info .btn-primary, .hero-info .btn-secondary { width: 100%; padding: 14px 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-video { display: none; }
     }
 
     /* 섹션 공통 */
@@ -1154,8 +1151,8 @@
     <!-- 1. 홈 · 늘빛 -->
     <div class="tab-panel active" id="panel-home">
       <section class="hero-full" aria-label="늘빛장례 첫 화면 영상">
-        <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="hero-poster.jpg?v=2" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-          <source src="hero-bg.mp4?v=2" type="video/mp4" />
+        <video class="hero-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="auto" poster="hero-poster.jpg?v=3" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+          <source src="hero-bg.mp4?v=3" type="video/mp4" />
         </video>
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-inner">
@@ -1912,29 +1909,46 @@
       setHeroQuote(t >= 9 ? 2 : t >= 5 ? 1 : 0);
     }
 
-    // 모바일(iOS Safari·Android Chrome·카톡 인앱)에서도 자동재생되도록 muted를 직접 지정하고 play() 재시도
+    // 모바일(iOS Safari·Android Chrome·삼성 인터넷·카톡 인앱·안드로이드 웹뷰)에서도 자동재생되도록 muted를 직접 지정하고 play() 재시도
+    let heroPlayRetryTimer = null;
     function tryHeroPlay() {
       if (!heroVideo) return;
       heroVideo.muted = true;
       heroVideo.defaultMuted = true;
       try { heroVideo.setAttribute("muted", ""); } catch (e) {}
+      if (!heroVideo.paused) return;
       const p = heroVideo.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+    // 재생이 늦게 막힌 환경을 위해 300ms 뒤 한 번만 가볍게 재시도
+    function scheduleHeroPlayRetry() {
+      if (heroPlayRetryTimer) return;
+      heroPlayRetryTimer = setTimeout(() => {
+        heroPlayRetryTimer = null;
+        tryHeroPlay();
+      }, 300);
     }
 
     if (heroVideo) {
       tryHeroPlay();
+      scheduleHeroPlayRetry();
       ["loadedmetadata", "loadeddata", "canplay", "canplaythrough"].forEach((ev) =>
         heroVideo.addEventListener(ev, tryHeroPlay)
       );
-      ["pointerdown", "touchstart", "scroll"].forEach((ev) =>
+      ["DOMContentLoaded", "load", "pageshow"].forEach((ev) =>
         window.addEventListener(ev, () => {
-          if (heroVideo.paused && !document.hidden) tryHeroPlay();
-        }, { passive: true })
+          tryHeroPlay();
+          scheduleHeroPlayRetry();
+        })
       );
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && heroVideo.paused) tryHeroPlay();
+        if (!document.hidden) tryHeroPlay();
       });
+      ["touchstart", "pointerdown", "scroll"].forEach((ev) =>
+        window.addEventListener(ev, () => {
+          if (heroVideo.paused && !document.hidden) tryHeroPlay();
+        }, { passive: true, once: true })
+      );
     }
 
     if (heroVideo && heroQuoteLines.length > 1) {
