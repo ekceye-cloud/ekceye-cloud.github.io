@@ -2233,7 +2233,10 @@
   </div>
 
   <script>
-    function switchTab(tabId) {
+    const VALID_TABS = new Set(["home", "cost", "general", "basic", "steps", "faq"]);
+
+    function switchTab(tabId, opts) {
+      if (!VALID_TABS.has(tabId)) return;
       document.body.dataset.tab = tabId;
       document.querySelectorAll("#navTabs .nav-tab").forEach((t) => {
         t.classList.toggle("active", t.dataset.tab === tabId);
@@ -2241,8 +2244,26 @@
       document.querySelectorAll(".tab-panel").forEach((p) => {
         p.classList.toggle("active", p.id === "panel-" + tabId);
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!opts || opts.updateHash !== false) {
+        const nextHash = tabId === "home" ? "" : "#" + tabId;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
+        }
+      }
+      if (!opts || opts.scroll !== false) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
+
+    function applyHashTab() {
+      const h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (VALID_TABS.has(h)) {
+        switchTab(h, { updateHash: false, scroll: false });
+      }
+    }
+
+    window.addEventListener("hashchange", applyHashTab);
+    applyHashTab();
 
     document.getElementById("navTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-tab");
