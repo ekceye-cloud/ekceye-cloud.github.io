@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://xn--wh1b80i7xf1vk.com/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
-  <link rel="preload" as="image" href="hero-poster.jpg?v=3" type="image/jpeg" fetchpriority="high" />
+  <link rel="preload" as="image" href="hero-poster.jpg?v=4" type="image/jpeg" fetchpriority="high" />
   <title>늘빛장례 | 30년 장례를 이어온 후불제 장례지도사 직통</title>
   <meta name="description" content="30년 장례를 이어온 후불 늘빛장례. 부산·경남·울산·대구 24시 직통 상담, 추가금 없는 가격 원칙과 미사용 품목 100% 공제, 장례지도사 진행비만 받는 정직한 장례." />
   <meta property="og:type" content="website" />
@@ -418,7 +418,7 @@
       align-items: center;
       justify-content: flex-start;
       overflow: hidden;
-      background: #0f1723 url("hero-poster.jpg?v=3") center / cover no-repeat;
+      background: #0f1723 url("hero-poster.jpg?v=4") center / cover no-repeat;
     }
     .hero-video {
       position: absolute;
@@ -487,6 +487,68 @@
       transform: none;
       transition: opacity 0.9s ease;
     }
+    /* 영상 마지막 5초 — 국화 들밭 위에 은은하게 머무는 늘빛장례 로고 엔딩 (상단 헤더 .brand-text 구조와 동일) */
+    .hero-ending-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse at 50% 54%, rgba(8, 13, 20, 0.30) 0%, rgba(8, 13, 20, 0.46) 100%);
+      opacity: 0;
+      transition: opacity 1.4s ease;
+      pointer-events: none;
+    }
+    .hero-full.is-ending .hero-ending-shade { opacity: 1; }
+    .hero-ending {
+      --ending-logo-w: clamp(108px, 12vw, 155px);
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 7%;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+    .hero-ending.show {
+      opacity: 1;
+      transform: none;
+    }
+    .hero-ending-text {
+      position: relative;
+      top: 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      line-height: 1.12;
+    }
+    .hero-ending .ending-wordmark {
+      width: var(--ending-logo-w);
+      height: auto;
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.36));
+    }
+    .hero-ending .ending-line {
+      display: block;
+      height: 1.5px;
+      width: var(--ending-logo-w);
+      margin: clamp(4px, 0.42vw, 5.5px) 0;
+      background: linear-gradient(90deg, rgba(236, 211, 160, 0) 0%, rgba(236, 211, 160, 0.95) 12%, rgba(236, 211, 160, 0.95) 88%, rgba(236, 211, 160, 0) 100%);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+    }
+    .hero-ending .ending-en {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: clamp(7.5px, 0.82vw, 10.5px);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: #f6f0e4;
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
 
     /* 영상 바로 아래 — 핵심 안내 섹션 */
     .hero-info {
@@ -539,15 +601,69 @@
       margin-bottom: 14px;
       word-break: keep-all;
     }
+    /* 임종 직후 안내 — 따뜻한 앰버/크림 골드 강조 박스 */
     .hero-info .hero-notice-line {
-      font-size: 14px;
-      line-height: 1.68;
-      color: var(--ink-muted);
       max-width: 760px;
       margin-bottom: 24px;
-      border-left: 3px solid var(--brand-gold);
-      padding-left: 12px;
+      padding: 14px 16px 15px 16px;
+      background: #fff6e0;
+      border: 1px solid #e6c675;
+      border-left: 4px solid #b88018;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(184, 128, 24, 0.10);
+      color: #241d12;
       word-break: keep-all;
+    }
+    .hero-info .hero-notice-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding: 3px 11px 3px 9px;
+      background: rgba(184, 128, 24, 0.16);
+      border: 1px solid rgba(184, 128, 24, 0.30);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #7c4f05;
+    }
+    .hero-info .hero-notice-label svg { width: 13px; height: 13px; flex: none; }
+    .hero-info .hero-notice-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #241d12;
+      word-break: keep-all;
+    }
+    .hero-info .hero-notice-text strong {
+      font-weight: 700;
+      color: #1b2a41;
+    }
+    .hero-info .hero-notice-text .notice-call {
+      font-weight: 700;
+      color: #7c4f05;
+      text-decoration: underline;
+      text-decoration-color: #e0a932;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
+    @media (prefers-color-scheme: dark) {
+      .hero-info .hero-notice-line {
+        background: #3a2f1c;
+        border-color: #7c5f2a;
+        border-left-color: #d8a545;
+        color: #f6ecd8;
+      }
+      .hero-info .hero-notice-label {
+        background: rgba(232, 190, 100, 0.16);
+        border-color: rgba(232, 190, 100, 0.32);
+        color: #f0cf8a;
+      }
+      .hero-info .hero-notice-text { color: #f6ecd8; }
+      .hero-info .hero-notice-text strong { color: #ffffff; }
+      .hero-info .hero-notice-text .notice-call { color: #f0cf8a; text-decoration-color: #b88018; }
     }
     .hero-info .hero-actions {
       display: flex;
@@ -579,12 +695,17 @@
     @media (max-width: 720px) {
       .hero-full { max-height: none; }
       .hero-inner { padding: 0 6%; }
+      .hero-ending { padding: 0 6%; --ending-logo-w: clamp(94px, 25.1vw, 98px); }
+      .hero-ending .ending-line { height: 1px; margin: 3.5px 0; }
+      .hero-ending .ending-en { font-size: clamp(7.5px, 1.95vw, 7.7px); letter-spacing: 0.12em; }
       .hero-full .hero-quote { font-size: clamp(13px, 3.6vw, 16px); line-height: 1.45; }
       .hero-info { margin-top: 16px; padding: 24px 20px 22px 24px; border-radius: 18px; }
       .hero-info .hero-eyebrow { font-size: 12px; padding: 5px 12px; margin-bottom: 13px; }
       .hero-info h1 { font-size: 24px; margin-bottom: 12px; }
       .hero-info .hero-desc { font-size: 14.5px; }
-      .hero-info .hero-notice-line { font-size: 13.5px; margin-bottom: 18px; }
+      .hero-info .hero-notice-line { padding: 12px 13px 13px 13px; margin-bottom: 18px; }
+      .hero-info .hero-notice-label { font-size: 12.5px; margin-bottom: 6px; }
+      .hero-info .hero-notice-text { font-size: 14px; line-height: 1.65; }
       .hero-info .btn-primary, .hero-info .btn-secondary { width: 100%; padding: 14px 16px; }
     }
 
@@ -789,6 +910,248 @@
     .faq-item.open .faq-a { display: block; }
     .faq-item.open .faq-icon { transform: rotate(180deg); }
     .faq-icon { transition: transform 0.2s ease; flex-shrink: 0; }
+
+    /* 고객질문 탭 — 이름·전화번호·질문을 남겨 문자·복사·카카오톡으로 보내는 문의 폼 카드 */
+    .faq-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 16px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 109, 70, 0.32);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .faq-jump:hover { border-color: var(--accent); background: var(--surface-soft); }
+    .faq-form-card {
+      position: relative;
+      margin-top: 28px;
+      scroll-margin-top: 112px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px 28px 26px 32px;
+      overflow: hidden;
+    }
+    .faq-form-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #e8cfa8 0%, #c9a15e 100%);
+    }
+    .faq-form-eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--brand-gold);
+      background: var(--accent-soft);
+      border: 1px solid rgba(140, 109, 70, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .faq-form-title {
+      font-size: clamp(19px, 2.4vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.38;
+      color: var(--brand-ink);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .faq-form-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+    .faq-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .faq-field { margin-bottom: 14px; min-width: 0; }
+    .faq-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+    .faq-field .req { color: var(--accent-dark); }
+    .faq-field input,
+    .faq-field textarea {
+      width: 100%;
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .faq-field textarea { min-height: 112px; resize: vertical; }
+    .faq-field input::placeholder,
+    .faq-field textarea::placeholder { color: var(--ink-muted); opacity: 0.6; }
+    .faq-field input:focus,
+    .faq-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.16);
+    }
+    .faq-field.invalid input,
+    .faq-field.invalid textarea {
+      border-color: #b4432f;
+      box-shadow: 0 0 0 3px rgba(180, 67, 47, 0.12);
+    }
+    .faq-err {
+      display: none;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b4432f;
+      line-height: 1.45;
+    }
+    .faq-field.invalid .faq-err,
+    .faq-consent.invalid .faq-err,
+    .faq-err.show { display: block; }
+    .faq-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      cursor: pointer;
+      word-break: keep-all;
+      transition: border-color 0.15s ease;
+    }
+    .faq-consent.invalid { border-color: #b4432f; }
+    .faq-consent input[type="checkbox"] {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent-dark);
+      cursor: pointer;
+    }
+    .faq-consent em {
+      display: block;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .faq-consent-err { margin: 6px 0 0 4px; }
+    .faq-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .faq-form-actions .btn-primary,
+    .faq-form-actions .btn-secondary {
+      padding: 13px 18px;
+      font-size: 14px;
+    }
+    .faq-form-actions .btn-primary { box-shadow: 0 8px 20px rgba(29, 43, 58, 0.16); }
+    .faq-form-actions .btn-primary:hover { filter: brightness(1.1); }
+    .faq-form-actions .btn-secondary:hover { background: var(--accent-soft); }
+    .faq-form-actions .faq-copy.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .faq-form-actions .faq-kakao {
+      background: #fee500;
+      color: #3c1e1e;
+      border: 1px solid #e3cc00;
+      font-weight: 700;
+    }
+    .faq-form-actions .faq-kakao:hover { filter: brightness(0.97); }
+    .faq-form-result {
+      margin-top: 18px;
+      padding: 18px 18px 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(140, 109, 70, 0.35);
+      border-radius: 14px;
+      animation: faqResultIn 0.35s ease;
+    }
+    .faq-form-result[hidden] { display: none; }
+    @keyframes faqResultIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .faq-result-lead {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-ink);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .faq-result-preview {
+      margin: 0 0 10px;
+      padding: 14px 15px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .faq-result-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .faq-result-note:empty { display: none; }
+    .faq-result-alt {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .faq-result-alt a { color: var(--accent-dark); font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .faq-err { color: #ffb3a3; }
+      .faq-field.invalid input,
+      .faq-field.invalid textarea { border-color: #e07a66; box-shadow: 0 0 0 3px rgba(224, 122, 102, 0.18); }
+      .faq-consent.invalid { border-color: #e07a66; }
+      .faq-form-actions .faq-kakao { border-color: #d9c400; }
+    }
+    @media (max-width: 720px) {
+      .faq-form-card { padding: 22px 18px 20px 22px; border-radius: 18px; }
+      .faq-form-grid { grid-template-columns: 1fr; gap: 0; }
+      .faq-form-actions { flex-direction: column; }
+      .faq-form-actions .btn-primary,
+      .faq-form-actions .btn-secondary { width: 100%; }
+    }
 
     /* 블로그 현장 기록 */
     .blog-teaser {
@@ -1127,7 +1490,7 @@
         </span>
       </a>
       <nav class="nav-scroll" id="navTabs" aria-label="카테고리 메뉴">
-        <button type="button" class="nav-tab active" data-tab="home">홈</button>
+        <button type="button" class="nav-tab active" data-tab="home">늘빛홈</button>
         <button type="button" class="nav-tab" data-tab="cost">상품·비용</button>
         <button type="button" class="nav-tab" data-tab="general">2·3일장례</button>
         <button type="button" class="nav-tab" data-tab="basic">무빈소·기초수급자</button>
@@ -1151,10 +1514,18 @@
     <!-- 1. 홈 · 늘빛 -->
     <div class="tab-panel active" id="panel-home">
       <section class="hero-full" aria-label="늘빛장례 첫 화면 영상">
-        <video class="hero-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="auto" poster="hero-poster.jpg?v=3" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
-          <source src="hero-bg.mp4?v=3" type="video/mp4" />
+        <video class="hero-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="auto" poster="hero-poster.jpg?v=4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+          <source src="hero-bg.mp4?v=4" type="video/mp4" />
         </video>
         <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-ending-shade" aria-hidden="true"></div>
+        <div class="hero-ending" id="heroEnding" aria-hidden="true">
+          <div class="hero-ending-text">
+            <img class="ending-wordmark" src="brand-wordmark.png?v=3" alt="늘빛장례" width="1274" height="290" />
+            <span class="ending-line" aria-hidden="true"></span>
+            <span class="ending-en">NEULBIT · SINCE 1996</span>
+          </div>
+        </div>
         <div class="hero-inner">
           <p class="hero-quote" id="heroQuote">
             <span class="hero-quote-line active" aria-hidden="false">늘 변함없이 비추는 빛처럼,<br />가장 막막한 순간 곁을 지킵니다.</span>
@@ -1171,9 +1542,15 @@
           일반 2·3일장부터 무빈소까지, 상황에 꼭 맞는 장례를 정직한 진행비로 안내합니다.
           첫 상담부터 발인·화장·사후 행정까지 장례지도사가 직접 곁에서 모십니다.
         </p>
-        <p class="hero-notice-line">
-          임종 직후, 병원이나 장례식장에 먼저 연락하시기 전에 전화 주시면 상황에 꼭 맞는 장례식장과 진행 방식을 바로 안내해 드립니다.
-        </p>
+        <div class="hero-notice-line" role="note">
+          <p class="hero-notice-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>임종 직후 꼭 먼저 확인하세요</span>
+          </p>
+          <p class="hero-notice-text">
+            <strong>병원이나 장례식장에 먼저 연락하시기 전에</strong> <span class="notice-call">전화 주시면</span> 상황에 꼭 맞는 장례식장과 진행 방식을 바로 안내해 드립니다.
+          </p>
+        </div>
         <div class="hero-actions">
           <a class="btn-primary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
           <button type="button" class="btn-secondary" data-go-tab="cost">예상 진행비 계산해 보기</button>
@@ -1724,6 +2101,7 @@
     <div class="tab-panel" id="panel-faq">
       <h2 class="sec-title serif">자주 묻는 질문</h2>
       <p class="sec-sub">상담 전에 많이 물어보시는 내용을 정리했습니다.</p>
+      <a class="faq-jump" href="#faqFormCard">찾는 답이 없으신가요? 직접 질문 남기기 ↓</a>
       <div class="faq-list">
         <div class="faq-item open">
           <button type="button" class="faq-q">
@@ -1762,6 +2140,55 @@
           </div>
         </div>
       </div>
+
+      <section class="faq-form-card" id="faqFormCard" aria-labelledby="faqFormTitle">
+        <span class="faq-form-eyebrow">직접 질문 남기기</span>
+        <h3 class="faq-form-title" id="faqFormTitle">궁금한 점을 남겨 주시면 장례지도사가 직접 답변드립니다</h3>
+        <p class="faq-form-desc">찾으시는 답이 없다면 아래에 이름·연락처·질문을 남겨 주세요. 확인하는 즉시 전화로 연락드립니다. 남겨 주신 내용은 상담 회신 목적으로만 사용합니다.</p>
+        <form id="faqForm" novalidate>
+          <div class="faq-form-grid">
+            <div class="faq-field">
+              <label for="faqName">이름 <span class="req" aria-hidden="true">*</span></label>
+              <input id="faqName" name="name" type="text" autocomplete="name" required placeholder="홍길동" maxlength="40" aria-describedby="faqNameErr" />
+              <p class="faq-err" id="faqNameErr" aria-live="polite"></p>
+            </div>
+            <div class="faq-field">
+              <label for="faqPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+              <input id="faqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-1234-5678" maxlength="20" aria-describedby="faqPhoneErr" />
+              <p class="faq-err" id="faqPhoneErr" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="faq-field">
+            <label for="faqQuestion">질문 내용 <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="faqQuestion" name="question" rows="4" required placeholder="궁금하신 내용을 편하게 남겨 주세요." maxlength="1000" aria-describedby="faqQuestionErr"></textarea>
+            <p class="faq-err" id="faqQuestionErr" aria-live="polite"></p>
+          </div>
+          <label class="faq-consent">
+            <input id="faqConsent" name="consent" type="checkbox" required aria-describedby="faqConsentErr" />
+            <span>상담 회신 목적으로 이름·연락처·문의 내용을 확인합니다.
+              <em>수집 항목: 이름·전화번호·문의 내용 / 수집 목적: 상담 회신 / 보유 기간: 상담 완료 후 지체 없이 파기</em>
+            </span>
+          </label>
+          <p class="faq-err faq-consent-err" id="faqConsentErr" aria-live="polite"></p>
+          <div class="faq-form-actions">
+            <button type="submit" class="btn-primary" id="faqSendSms">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              질문 보내기 (문자 연결)
+            </button>
+            <button type="button" class="btn-secondary faq-copy" id="faqCopyBtn">문의 내용 복사</button>
+            <a class="btn-secondary faq-kakao" id="faqKakaoBtn" href="https://pf.kakao.com/_dmxnDX" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.8-.2.7-.8 2.7-.9 3.1 0 .3.1.5.4.5.2 0 .4-.1.6-.3.3-.2 3-2 3.9-2.6.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+              카카오톡으로 보내기
+            </a>
+          </div>
+        </form>
+        <div class="faq-form-result" id="faqFormResult" role="status" aria-live="polite" hidden>
+          <p class="faq-result-lead">아래 내용으로 문자 또는 카카오톡으로 보내 주시면 바로 확인해 연락드립니다.</p>
+          <pre class="faq-result-preview" id="faqResultPreview"></pre>
+          <p class="faq-result-note" id="faqResultNote"></p>
+          <p class="faq-result-alt">문자 앱이 열리지 않으면 <a href="tel:01044401112">010-4440-1112</a>로 전화 주시거나 <a href="https://pf.kakao.com/_dmxnDX" target="_blank" rel="noopener">카카오톡 채널</a>로 보내 주세요.</p>
+        </div>
+      </section>
     </div>
 
     <section class="contact" id="contact" aria-label="24시간 장례상담">
@@ -1888,10 +2315,14 @@
       });
     });
 
-    // 배경 영상 장면(0~5초 바다·윤슬 / 5~9초 햇살 숲 / 9~14초 흰 국화 들밭)에 맞춰 히어로 글귀를 부드럽게 전환
+    // 배경 영상 타임라인(약 18초): 0~5초 바다·글귀 1 / 5~9초 햇살 숲·글귀 2 / 9~13초 흰 국화 들밭·글귀 3 / 13~18초 글귀가 잦아들며 늘빛장례 로고 엔딩
     const heroVideo = document.querySelector(".hero-video");
+    const heroFull = document.querySelector(".hero-full");
+    const heroEnding = document.getElementById("heroEnding");
     const heroQuoteLines = Array.from(document.querySelectorAll("#heroQuote .hero-quote-line"));
-    let currentQuote = 0;
+    const HERO_ENDING_AT = 13;
+    let currentQuote = -1;
+    let heroEndingOn = false;
 
     function setHeroQuote(index) {
       if (index === currentQuote) return;
@@ -1903,10 +2334,25 @@
       });
     }
 
+    function setHeroEnding(on) {
+      if (on === heroEndingOn) return;
+      heroEndingOn = on;
+      if (heroFull) heroFull.classList.toggle("is-ending", on);
+      if (heroEnding) {
+        heroEnding.classList.toggle("show", on);
+        heroEnding.setAttribute("aria-hidden", on ? "false" : "true");
+      }
+    }
+
+    function applyHeroStage(t) {
+      const ending = t >= HERO_ENDING_AT;
+      setHeroQuote(ending ? -1 : t >= 9 ? 2 : t >= 5 ? 1 : 0);
+      setHeroEnding(ending);
+    }
+
     function syncHeroQuote() {
-      if (!heroVideo || heroQuoteLines.length < 3) return;
-      const t = heroVideo.currentTime;
-      setHeroQuote(t >= 9 ? 2 : t >= 5 ? 1 : 0);
+      if (!heroVideo) return;
+      applyHeroStage(heroVideo.currentTime || 0);
     }
 
     // 모바일(iOS Safari·Android Chrome·삼성 인터넷·카톡 인앱·안드로이드 웹뷰)에서도 자동재생되도록 muted를 직접 지정하고 play() 재시도
@@ -1956,12 +2402,183 @@
       heroVideo.addEventListener("seeked", syncHeroQuote);
       heroVideo.addEventListener("play", syncHeroQuote);
       syncHeroQuote();
-      // 자동재생이 막힌 환경에서도 4.5초 간격으로 3개 글귀가 순환하도록 보완
-      setInterval(() => {
-        if (heroVideo.paused && !heroVideo.ended) {
-          setHeroQuote((currentQuote + 1) % heroQuoteLines.length);
+      // 자동재생이 막힌 환경에서도 18초 타임라인과 같은 리듬(5초 → 4초 → 4초 → 5초)으로 글귀 1→2→3→로고 엔딩이 순환하도록 보완
+      const HERO_STAGE_AT = [0, 5, 9, HERO_ENDING_AT];
+      const HERO_STAGE_MS = [5000, 4000, 4000, 5000];
+      let heroFallbackStage = 0;
+      let heroFallbackTimer = null;
+      function scheduleHeroFallback() {
+        heroFallbackTimer = setTimeout(() => {
+          // 자동재생이 막혀 영상이 처음(0초)에서 멈춰 있을 때만 4단계를 대신 순환 (탭 전환 등으로 잠시 멈춘 경우는 영상 시각을 따름)
+          if (heroVideo.paused && !heroVideo.ended && heroVideo.currentTime < 0.5) {
+            heroFallbackStage = (heroFallbackStage + 1) % HERO_STAGE_AT.length;
+            applyHeroStage(HERO_STAGE_AT[heroFallbackStage]);
+          } else {
+            heroFallbackStage = 0;
+          }
+          scheduleHeroFallback();
+        }, HERO_STAGE_MS[heroFallbackStage]);
+      }
+      scheduleHeroFallback();
+    }
+
+    // 고객질문 탭 — 이름·전화번호·질문 내용을 문자(sms:)·복사·카카오톡으로 보내는 문의 폼
+    const faqForm = document.getElementById("faqForm");
+    if (faqForm) {
+      const FAQ_TEL = "01044401112";
+      const faqName = document.getElementById("faqName");
+      const faqPhone = document.getElementById("faqPhone");
+      const faqQuestion = document.getElementById("faqQuestion");
+      const faqConsent = document.getElementById("faqConsent");
+      const faqResult = document.getElementById("faqFormResult");
+      const faqPreview = document.getElementById("faqResultPreview");
+      const faqNote = document.getElementById("faqResultNote");
+      const faqCopyBtn = document.getElementById("faqCopyBtn");
+      const faqKakaoBtn = document.getElementById("faqKakaoBtn");
+      let faqCopyResetTimer = null;
+
+      function setFaqError(el, message) {
+        const field = el.closest(".faq-field") || el.closest(".faq-consent");
+        const err = document.getElementById(el.id + "Err");
+        if (field) field.classList.toggle("invalid", !!message);
+        if (err) {
+          err.textContent = message || "";
+          err.classList.toggle("show", !!message);
         }
-      }, 4500);
+        el.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+
+      function formatFaqPhone(value) {
+        const d = value.replace(/\D/g, "");
+        if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+        if (d.length === 10) return d.startsWith("02") ? "02-" + d.slice(2, 6) + "-" + d.slice(6) : d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+        return value;
+      }
+
+      // mark=true면 오류 표시까지, false면 조용히 통과 여부만 확인(카카오톡 이동용)
+      function validateFaqForm(mark) {
+        const name = faqName.value.trim();
+        const phone = faqPhone.value.trim();
+        const phoneDigits = phone.replace(/\D/g, "");
+        const question = faqQuestion.value.trim();
+        const checks = [
+          [faqName, !name ? "이름을 입력해 주세요." : name.length < 2 ? "이름을 두 글자 이상 입력해 주세요." : ""],
+          [faqPhone, !phone ? "전화번호를 입력해 주세요." : !/^0\d{8,10}$/.test(phoneDigits) ? "전화번호를 다시 확인해 주세요. 예: 010-1234-5678" : ""],
+          [faqQuestion, !question ? "질문 내용을 입력해 주세요." : question.length < 2 ? "질문 내용을 조금만 더 자세히 적어 주세요." : ""],
+          [faqConsent, !faqConsent.checked ? "상담 회신을 위한 개인정보 수집·이용에 동의해 주세요." : ""]
+        ];
+        let firstInvalid = null;
+        checks.forEach(([el, msg]) => {
+          if (mark) setFaqError(el, msg);
+          if (msg && !firstInvalid) firstInvalid = el;
+        });
+        if (firstInvalid) {
+          if (mark) {
+            try { firstInvalid.focus({ preventScroll: true }); } catch (e) { firstInvalid.focus(); }
+            if (firstInvalid.scrollIntoView) firstInvalid.scrollIntoView({ block: "center", behavior: "smooth" });
+          }
+          return null;
+        }
+        return { name, phone: formatFaqPhone(phone), question };
+      }
+
+      function buildFaqMessage(data) {
+        return "[늘빛장례 고객질문]\n이름: " + data.name + "\n전화번호: " + data.phone + "\n\n" + data.question;
+      }
+
+      function buildFaqSmsUrl(message) {
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        // iOS는 번호 뒤 &body=, Android·기타는 ?body= 형식으로 본문을 붙임
+        return "sms:" + FAQ_TEL + (isIOS ? "&body=" : "?body=") + encodeURIComponent(message);
+      }
+
+      function showFaqResult(message, note) {
+        faqPreview.textContent = message;
+        faqNote.textContent = note || "";
+        faqResult.hidden = false;
+        faqResult.dataset.message = message;
+      }
+
+      function legacyCopyFaqText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function copyFaqText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopyFaqText(text));
+        }
+        return Promise.resolve(legacyCopyFaqText(text));
+      }
+
+      faqForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = validateFaqForm(true);
+        if (!data) { faqResult.hidden = true; return; }
+        const message = buildFaqMessage(data);
+        const smsUrl = buildFaqSmsUrl(message);
+        faqResult.dataset.smsUrl = smsUrl;
+        showFaqResult(message, "문자 앱이 열리면 그대로 전송해 주세요. 열리지 않으면 [문의 내용 복사]를 눌러 010-4440-1112로 보내 주시면 됩니다.");
+        // 모바일에서는 문자 앱이 바로 열리도록 sms: 링크를 클릭한 것처럼 실행
+        try {
+          const a = document.createElement("a");
+          a.href = smsUrl;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (err) {}
+      });
+
+      faqCopyBtn.addEventListener("click", () => {
+        const data = validateFaqForm(true);
+        if (!data) { faqResult.hidden = true; return; }
+        const message = buildFaqMessage(data);
+        copyFaqText(message).then((ok) => {
+          showFaqResult(message, ok ? "문의 내용이 복사되었습니다. 문자 또는 카카오톡 대화창에 붙여넣어 보내 주세요." : "자동 복사가 되지 않았습니다. 위 내용을 길게 눌러 복사해 010-4440-1112로 보내 주세요.");
+          if (ok) {
+            faqCopyBtn.textContent = "복사 완료 ✓";
+            faqCopyBtn.classList.add("copied");
+            clearTimeout(faqCopyResetTimer);
+            faqCopyResetTimer = setTimeout(() => {
+              faqCopyBtn.textContent = "문의 내용 복사";
+              faqCopyBtn.classList.remove("copied");
+            }, 2400);
+          }
+        });
+      });
+
+      faqKakaoBtn.addEventListener("click", () => {
+        // 카카오톡 채널은 새 창으로 열고, 입력이 모두 갖춰져 있으면 붙여넣을 내용을 함께 안내
+        const data = validateFaqForm(false);
+        if (data) {
+          showFaqResult(buildFaqMessage(data), "카카오톡 채널이 새 창에서 열립니다. 대화창에 아래 내용을 붙여넣어 보내 주시면 바로 확인해 연락드립니다.");
+        }
+      });
+
+      [faqName, faqPhone, faqQuestion, faqConsent].forEach((el) => {
+        const ev = el.type === "checkbox" ? "change" : "input";
+        el.addEventListener(ev, () => {
+          if (el.getAttribute("aria-invalid") === "true") setFaqError(el, "");
+        });
+      });
+      // 전화번호 칸을 비울 때 보기 좋은 형식(010-1234-5678)으로 정리
+      faqPhone.addEventListener("blur", () => {
+        if (/^0\d{8,10}$/.test(faqPhone.value.replace(/\D/g, ""))) faqPhone.value = formatFaqPhone(faqPhone.value.trim());
+      });
     }
 
     renderCalc();
