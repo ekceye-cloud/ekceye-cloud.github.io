@@ -57,6 +57,8 @@
       --brand-mark-filter: none;
       --shadow: 0 10px 30px rgba(30, 36, 43, 0.06);
       --radius: 16px;
+      --region-main-bg: #edf1f6;
+      --region-main-border: rgba(29, 43, 58, 0.45);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -78,6 +80,8 @@
         --brand-sub: #a6adb6;
         --brand-mark-filter: brightness(0) invert(1);
         --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        --region-main-bg: rgba(197, 164, 119, 0.14);
+        --region-main-border: rgba(197, 164, 119, 0.55);
       }
     }
 
@@ -239,14 +243,26 @@
       .header-tel { padding: 9px 11px; gap: 7px; }
       .tel-full { display: none; }
       .tel-compact { display: inline; }
-      /* 좁은 화면에서는 6개 탭이 두 줄로 모두 보이도록 줄바꿈 */
+      /* 600~720px: 6개 탭 한 줄 유지(줄바꿈 없음) — 599px 이하는 아래 3+3 그리드 */
       .nav-scroll {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         overflow-x: visible;
         row-gap: 2px;
-        padding: 8px 20px 6px;
+        padding: 6px 20px 5px;
       }
-      .nav-tab { font-size: 13px; padding: 7px 11px; }
+      .nav-tab { font-size: 13px; padding: 6px 10px; }
+    }
+    /* 599px 이하(360~430 일반 폰 기준): 6개 메뉴를 3+3 두 줄로 — 5+1·4+2 고아 줄바꿈 방지, 행간·패딩 최소화 */
+    @media (max-width: 599px) {
+      .nav-scroll {
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        justify-content: center;
+        align-content: center;
+        column-gap: 4px;
+        row-gap: 2px;
+      }
+      .nav-tab { text-align: center; }
     }
     @media (max-width: 380px) {
       .brand-logo { width: 52px; height: 52px; border-radius: 11px; }
@@ -255,7 +271,10 @@
       .header-tel svg { display: none; }
       .header-tel { padding: 8px 11px; }
       .tel-compact { font-size: 12px; }
-      .nav-tab { font-size: 12.5px; padding: 6px 8px; }
+      .nav-tab { font-size: 12.5px; padding: 6px 5px; }
+    }
+    @media (max-width: 339px) {
+      .nav-tab { font-size: 11.5px; padding: 6px 4px; }
     }
 
     /* 카테고리 패널 */
@@ -824,6 +843,42 @@
     @media (max-width: 340px) {
       #typeChips.type-grid { grid-template-columns: 1fr; }
       .type-chip { min-height: 0; }
+    }
+    /* 진행 지역 선택 6종 — PC 6열 한 줄, 좁은 화면 3열/2열 균형 */
+    #regionChips.region-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .region-chip {
+      min-width: 0;
+      padding: 10px 6px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: border-color 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    /* 주력 지역 '부산 전지역' — 선택 전에도 네이비/골드 틴트로 은은하게 구분 */
+    .region-chip.is-main:not(.active) {
+      background: var(--region-main-bg);
+      border-color: var(--region-main-border);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .region-chip.is-main.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-ink);
+      box-shadow: inset 0 0 0 1px var(--navy), 0 4px 12px rgba(29, 43, 58, 0.16);
+    }
+    @media (max-width: 860px) {
+      #regionChips.region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 419px) {
+      #regionChips.region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .region-chip { padding: 10px 8px; }
     }
 
     /* 계산기 결과 — 해양장(바다장) 3단계 한눈에 비교 */
@@ -2001,10 +2056,13 @@
 
         <div class="calc-group">
           <span class="calc-label">2. 진행 지역 선택</span>
-          <div class="chip-row" id="regionChips">
-            <button type="button" class="chip active" data-region="busan">부산 전역</button>
-            <button type="button" class="chip" data-region="gyeongnam">김해 · 창원 · 양산 · 경남</button>
-            <button type="button" class="chip" data-region="other">울산 · 대구</button>
+          <div class="chip-row region-grid" id="regionChips">
+            <button type="button" class="chip region-chip is-main active" data-region="busan">부산 전지역</button>
+            <button type="button" class="chip region-chip" data-region="gimhae">김해·양산·창원</button>
+            <button type="button" class="chip region-chip" data-region="ulsan">울산·대구</button>
+            <button type="button" class="chip region-chip" data-region="tongyeong">통영·거제도</button>
+            <button type="button" class="chip region-chip" data-region="gyeongnam">경남 일대</button>
+            <button type="button" class="chip region-chip" data-region="other">타지역</button>
           </div>
         </div>
 
@@ -2658,14 +2716,20 @@
 
     const REGION_NOTE = {
       busan: "부산 전 지역 출동 가능",
-      gyeongnam: "김해·창원·양산·진주·통영 등 경남 전역 출동 가능",
-      other: "울산·대구 지역 출동 가능 (거리·일정 사전 안내)"
+      gimhae: "김해·양산·창원 지역 출동 가능 (거리·일정 사전 안내)",
+      ulsan: "울산·대구 지역 출동 가능 (거리·일정 사전 안내)",
+      tongyeong: "통영·거제도 지역 출동 가능 (거리·일정 사전 안내)",
+      gyeongnam: "경남 일대 출동 가능 (거리·일정 사전 안내)",
+      other: "타지역도 상담 후 출동 가능합니다 (거리·일정·이동 실비 사전 안내)"
     };
 
     const SEA_REGION_NOTE = {
       busan: "부산 출항지·이동 안내는 상담 시 확인",
-      gyeongnam: "김해·창원·양산·경남 출항지·이동 안내는 상담 시 확인",
-      other: "울산·대구 출항지·이동 안내는 상담 시 확인"
+      gimhae: "김해·양산·창원 출항지·이동 안내는 상담 시 확인",
+      ulsan: "울산·대구 출항지·이동 안내는 상담 시 확인",
+      tongyeong: "통영·거제도 출항지·이동 안내는 상담 시 확인",
+      gyeongnam: "경남 일대 출항지·이동 안내는 상담 시 확인",
+      other: "타지역 출항지·이동 안내는 상담 시 확인"
     };
 
     let currentType = "general";
