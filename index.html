@@ -871,6 +871,147 @@
       .panel-cta .btn-primary, .panel-cta .btn-secondary { width: 100%; }
     }
 
+    /* 해양장(바다장) 선택 안내 — 다크 네이비 · 골드 포인트 */
+    .sea-card {
+      background: linear-gradient(135deg, #1d2b3a 0%, #263a50 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 24px 24px;
+      box-shadow: 0 16px 36px rgba(29, 43, 58, 0.18);
+    }
+    .sea-card .eyebrow {
+      color: #e8cfa8;
+      background: rgba(232, 207, 168, 0.14);
+      margin-bottom: 10px;
+    }
+    .sea-card .sec-title { color: #ffffff; }
+    .sea-card .sec-sub { color: rgba(255, 255, 255, 0.76); margin-bottom: 16px; }
+    .sea-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sea-tier {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 207, 168, 0.3);
+      border-radius: 14px;
+      padding: 18px 16px;
+    }
+    .sea-tier .sea-price {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #e8cfa8;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+    .sea-tier .sea-detail {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .sea-tier.is-consult .sea-price { font-size: 20px; }
+    .sea-detail-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.66);
+      line-height: 1.5;
+    }
+    .sea-note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.65;
+      margin-top: 14px;
+      word-break: keep-all;
+    }
+    .sea-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .sea-tel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #e8cfa8;
+      color: #1d2b3a;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .sea-tel:hover { filter: brightness(1.05); }
+    .sea-go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(232, 207, 168, 0.55);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sea-go:hover { background: rgba(232, 207, 168, 0.12); }
+    @media (max-width: 640px) {
+      .sea-card { padding: 22px 18px 20px; }
+      .sea-grid { grid-template-columns: 1fr; }
+      .sea-actions .sea-tel, .sea-actions .sea-go { width: 100%; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .sea-card { background: linear-gradient(135deg, #1b2026 0%, #232931 100%); border: 1px solid var(--line); }
+    }
+
+    /* 무빈소·기초수급자 탭 — 해양장(바다장) 연계 안내 박스 */
+    .sea-cross {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 18px 0 22px;
+    }
+    .sea-cross-text { min-width: 0; flex: 1 1 320px; }
+    .sea-cross .eyebrow { margin-bottom: 8px; }
+    .sea-cross h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; word-break: keep-all; }
+    .sea-cross p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; word-break: keep-all; }
+    .sea-cross p strong { color: var(--accent-dark); font-weight: 800; }
+    .sea-cross-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 1 auto; }
+    .sea-cross-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .sea-cross-btn.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-ink);
+    }
+    @media (max-width: 640px) {
+      .sea-cross { padding: 16px 16px; }
+      .sea-cross-actions { width: 100%; flex-direction: column; }
+      .sea-cross-btn { width: 100%; }
+    }
+
     /* 진행 순서 */
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
     .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
@@ -1769,6 +1910,33 @@
       </div>
 
       <div class="block-gap">
+        <section class="sea-card" aria-label="해양장(바다장) 선택 안내">
+          <span class="eyebrow">해양장 · 바다장</span>
+          <h2 class="sec-title serif">해양장(바다장) 선택 안내</h2>
+          <p class="sec-sub">꽃 구성 및 승선 조건에 따라 선택하실 수 있습니다. 정확한 구성과 출항 일정은 전화·문자로 편하게 문의해 주세요.</p>
+          <div class="sea-grid">
+            <div class="sea-tier">
+              <div class="sea-price">50~55만 원</div>
+              <p class="sea-detail">10~15명 승선 · 일반 기본꽃<span class="sea-detail-sub">선박·구성 조건에 따라 변동</span></p>
+            </div>
+            <div class="sea-tier">
+              <div class="sea-price">70만 원</div>
+              <p class="sea-detail">15명 이상 승선 · 프리미엄꽃</p>
+            </div>
+            <div class="sea-tier is-consult">
+              <div class="sea-price">90~100만 원</div>
+              <p class="sea-detail">다인원·대형 요트 · 제사상·특별 꽃 구성<span class="sea-detail-sub">상담 시 상세 안내</span></p>
+            </div>
+          </div>
+          <p class="sea-note">꽃의 세부 구성과 승선 인원·일정 등 자세한 조건은 상담 시 안내해 드립니다. 출항 일정에 맞춰 미리 전화·문자로 문의해 주세요.</p>
+          <div class="sea-actions">
+            <a class="sea-tel" href="tel:01044401112">전화 상담 010-4440-1112</a>
+            <a class="sea-go" href="sms:01044401112">문자 상담 010-4440-1112</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="block-gap">
         <h2 class="sec-title serif">기존 상조와 무엇이 다른가요?</h2>
         <p class="sec-sub">가입비·월 납입금·광고비 없이 장례지도사 진행비만 내는 구조입니다.</p>
         <div class="compare-wrap">
@@ -1892,6 +2060,18 @@
           <p>표준 일정(무빈소 1박 2일) 기준 진행비이며, 장례식장·화장장 시설 실비는 별도로 직접 납부하십니다.</p>
         </div>
       </div>
+
+      <aside class="sea-cross" aria-label="해양장(바다장) 연계 안내">
+        <div class="sea-cross-text">
+          <span class="eyebrow">해양장 · 바다장 연계</span>
+          <h3 class="serif">화장 후 해양장(바다장)도 선택하실 수 있습니다</h3>
+          <p><strong>50~55만 원 · 70만 원 · 90~100만 원</strong> — 꽃 구성 및 승선 조건에 따라 선택하시며, 자세한 조건은 상담 시 안내해 드립니다.</p>
+        </div>
+        <div class="sea-cross-actions">
+          <button type="button" class="sea-cross-btn" data-go-tab="cost">해양장 비용 안내 보기</button>
+          <a class="sea-cross-btn primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
+        </div>
+      </aside>
 
       <h3 class="sub-heading serif">기초생활수급자 장제급여 안내</h3>
       <div class="grid-3">
