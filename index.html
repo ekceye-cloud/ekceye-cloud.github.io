@@ -243,26 +243,35 @@
       .header-tel { padding: 9px 11px; gap: 7px; }
       .tel-full { display: none; }
       .tel-compact { display: inline; }
-      /* 600~720px: 6개 탭 한 줄 유지(줄바꿈 없음) — 599px 이하는 아래 3+3 그리드 */
+      /* 480~720px: 6개 탭 한 줄 유지(줄바꿈 없음) — 479px 이하는 아래 3+3 그리드 */
       .nav-scroll {
         flex-wrap: nowrap;
-        overflow-x: visible;
+        overflow-x: auto;
         row-gap: 2px;
         padding: 6px 20px 5px;
       }
       .nav-tab { font-size: 13px; padding: 6px 10px; }
     }
-    /* 599px 이하(360~430 일반 폰 기준): 6개 메뉴를 3+3 두 줄로 — 5+1·4+2 고아 줄바꿈 방지, 행간·패딩 최소화 */
+    /* 480~599px: 6개 탭 한 줄 유지 — 간격만 살짝 압축 */
     @media (max-width: 599px) {
+      .nav-scroll {
+        gap: 2px;
+        padding: 6px 14px 5px;
+      }
+      .nav-tab { padding: 6px 7px; }
+    }
+    /* 479px 이하(360~430 일반 폰 기준): 6개 메뉴를 3+3 두 줄로 — 5+1·4+2 고아 줄바꿈 방지, 각 버튼은 글씨 폭에 맞춘 알약으로 열 가운데 정렬 */
+    @media (max-width: 479px) {
       .nav-scroll {
         display: grid;
         grid-template-columns: repeat(3, max-content);
         justify-content: center;
+        justify-items: center;
         align-content: center;
-        column-gap: 4px;
+        column-gap: 8px;
         row-gap: 2px;
       }
-      .nav-tab { text-align: center; }
+      .nav-tab { text-align: center; padding: 6px 10px; }
     }
     @media (max-width: 380px) {
       .brand-logo { width: 52px; height: 52px; border-radius: 11px; }
@@ -1810,7 +1819,7 @@
         <button type="button" class="nav-tab" data-tab="cost">상품·비용</button>
         <button type="button" class="nav-tab" data-tab="general">2·3일장례</button>
         <button type="button" class="nav-tab" data-tab="basic">무빈소·기초수급자·해양장</button>
-        <button type="button" class="nav-tab" data-tab="steps">진행절차 및 후기</button>
+        <button type="button" class="nav-tab" data-tab="steps">진행·후기</button>
         <button type="button" class="nav-tab" data-tab="faq">고객질문</button>
       </nav>
       <a class="header-tel" href="tel:01044401112">
@@ -2331,7 +2340,7 @@
       </div>
     </div>
 
-    <!-- 5. 진행절차 및 후기 -->
+    <!-- 5. 진행·후기 -->
     <div class="tab-panel" id="panel-steps">
       <div class="banner-visual">
         <img src="care.webp" alt="촛불과 흰 꽃이 놓인 평온한 추모 공간 이미지" width="1122" height="1402" loading="lazy" decoding="async" />
