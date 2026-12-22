@@ -94,7 +94,7 @@
       color: var(--ink);
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
       overflow-x: clip;
     }
 
@@ -1691,8 +1691,10 @@
     }
     .notice-item .n { flex: 0 0 auto; font-weight: 800; color: var(--accent-dark); }
 
-    /* 24시간 상담 · 사업자 정보 */
+    /* 24시간 상담 · 사업자 정보 — 상담 박스는 상품·비용 탭에서만, 사업자 정보는 홈에서만 */
     .contact { margin-top: 44px; scroll-margin-top: 120px; }
+    body:not([data-tab="cost"]) .contact-card { display: none; }
+    body:not([data-tab="cost"]):not([data-tab="home"]) .contact { display: none; }
     .contact-card {
       background: #1d2b3a;
       color: #ffffff;
@@ -1772,34 +1774,66 @@
       margin-top: 20px;
     }
 
-    /* 하단 고정 전화 바 */
-    .sticky-bar {
+    /* 하단 중앙 플로팅 알약 바 (고이 스타일) */
+    .dock {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      z-index: 30;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: calc(100vw - 20px);
     }
-    .sticky-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .sticky-text { font-size: 13px; line-height: 1.35; }
-    .sticky-text strong { display: block; font-size: 14px; }
-    .sticky-text span { color: var(--ink-muted); font-size: 12px; }
-    .sticky-btn {
+    .dock-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--navy);
-      color: var(--navy-ink);
+      padding: 6px 4px;
+      color: #1e293b;
       text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      border-radius: 9999px;
       white-space: nowrap;
-      flex-shrink: 0;
+    }
+    .dock-link svg { width: 15px; height: 15px; flex: 0 0 auto; color: #475569; }
+    .dock-link:hover { color: #0f172a; }
+    .dock-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #141b2d;
+      color: #f6e7c1;
+      text-decoration: none;
+      border-radius: 9999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(20, 27, 45, 0.28);
+    }
+    .dock-cta:hover { background: #1c2740; }
+    .dock-cta .dock-plus { font-weight: 800; color: #e8cfa8; }
+    @media (max-width: 400px) {
+      .dock { padding: 5px 6px 5px 12px; gap: 6px; }
+      .dock-link { font-size: 12.5px; gap: 5px; padding: 5px 2px; }
+      .dock-link svg { width: 14px; height: 14px; }
+      .dock-cta { padding: 9px 13px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -1877,8 +1911,7 @@
           </p>
         </div>
         <div class="hero-actions">
-          <a class="btn-primary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
-          <button type="button" class="btn-secondary" data-go-tab="cost">예상 진행비 계산해 보기</button>
+          <button type="button" class="btn-primary" data-go-tab="cost">예상 진행비 계산해 보기</button>
         </div>
         <p class="hero-region">부산 · 경남 · 울산 · 대구 24시간 직통 상담</p>
       </section>
@@ -2013,7 +2046,6 @@
             갑작스러운 이별 앞에서 막막하실 때, 상담만 따로 받고 현장에 다른 사람이 나가지 않습니다.
             첫 전화부터 장례식장 안내, 입관, 발인, 화장장 동행까지 30년 장례를 이어온 장례지도사가 끝까지 직접 모십니다.
           </p>
-          <a class="btn-primary" href="tel:01044401112">장례지도사 직통 연결 (010-4440-1112)</a>
         </div>
       </section>
 
@@ -2259,7 +2291,6 @@
 
       <div class="panel-cta">
         <button type="button" class="btn-primary" data-go-tab="cost">일반 2·3일장 예상 진행비 계산해 보기</button>
-        <a class="btn-secondary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
       </div>
     </div>
 
@@ -2310,8 +2341,7 @@
           <p>화장 후에는 자연장(수목장·잔디장), 해양장, 바다장으로 모실 수 있습니다. 해양장, 바다장 비용은 <strong>30만 원 · 50만 원 · 70만 원</strong> — 4인 승선(꽃장식 없음)부터 20인 이상·프리미엄 꽃장식(국화 포함)까지, 승선 인원과 꽃장식 구성에 따라 선택하시며 화장 비용은 별도입니다. 자세한 조건은 상담 시 안내해 드립니다.</p>
         </div>
         <div class="sea-cross-actions">
-          <button type="button" class="sea-cross-btn" data-go-tab="cost">해양장 비용 안내 보기</button>
-          <a class="sea-cross-btn primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
+          <button type="button" class="sea-cross-btn primary" data-go-tab="cost">해양장 비용 안내 보기</button>
         </div>
       </aside>
 
@@ -2336,7 +2366,6 @@
 
       <div class="panel-cta">
         <button type="button" class="btn-primary" data-go-tab="cost">무빈소·기초수급 예상 진행비 계산해 보기</button>
-        <a class="btn-secondary" href="tel:01044401112">24시 직통 전화 (010-4440-1112)</a>
       </div>
     </div>
 
@@ -2500,9 +2529,6 @@
             <strong>블로그에는 이 밖에도 지역별 장례비용 안내와 현장 기록이 계속 올라갑니다.</strong>
             blog.naver.com/promise_rio
           </p>
-          <div class="blog-more-actions">
-            <a class="btn-primary" href="tel:01044401112">전화 상담 010-4440-1112</a>
-          </div>
           <div class="blog-links">
             <a class="blog-link" href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener">
               <span class="blog-link-k">대표 블로그</span>
@@ -2644,15 +2670,15 @@
     </footer>
   </main>
 
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <div class="sticky-text">
-        <strong>장례지도사 직통 상담</strong>
-        <span>24시간 연결 · 선결제 없음</span>
-      </div>
-      <a class="sticky-btn" href="tel:01044401112">010-4440-1112 전화하기</a>
-    </div>
-  </div>
+  <nav class="dock" aria-label="장례 안내 바로가기">
+    <a class="dock-link" href="#steps" data-go-tab="steps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>장례에 필요한 사항</span>
+    </a>
+    <a class="dock-cta" href="#cost" data-go-tab="cost">
+      <span class="dock-plus" aria-hidden="true">+</span><span>장례 견적 받기</span>
+    </a>
+  </nav>
 
   <script>
     const VALID_TABS = new Set(["home", "cost", "general", "basic", "steps", "faq"]);
