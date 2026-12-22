@@ -1357,38 +1357,64 @@
     .faq-field.invalid .faq-err,
     .faq-consent.invalid .faq-err,
     .faq-err.show { display: block; }
-    .faq-consent {
+    /* 개인정보 수집·이용 동의 행 — 견적 모달·고객질문 폼 공용 */
+    .consent-row {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 12px;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--ink);
-      cursor: pointer;
       word-break: keep-all;
       transition: border-color 0.15s ease;
     }
-    .faq-consent.invalid { border-color: #b4432f; }
-    .faq-consent input[type="checkbox"] {
+    .consent-row.invalid { border-color: #b4432f; }
+    .consent-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .consent-check input[type="checkbox"] {
       flex: none;
       width: 18px;
       height: 18px;
-      margin-top: 2px;
       accent-color: var(--accent-dark);
       cursor: pointer;
     }
-    .faq-consent em {
-      display: block;
-      font-style: normal;
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      line-height: 1.5;
+    .consent-detail {
+      margin-left: auto;
+      flex: none;
+      border: 1px solid rgba(140, 109, 70, 0.32);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .consent-detail:hover { border-color: var(--accent); }
+    .consent-err {
+      display: none;
+      margin: 6px 2px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b4432f;
+      line-height: 1.45;
+    }
+    .consent-err.show { display: block; }
     .faq-consent-err { margin: 6px 0 0 4px; }
     .faq-form-actions {
       display: flex;
@@ -1471,7 +1497,8 @@
       .faq-err { color: #ffb3a3; }
       .faq-field.invalid input,
       .faq-field.invalid textarea { border-color: #e07a66; box-shadow: 0 0 0 3px rgba(224, 122, 102, 0.18); }
-      .faq-consent.invalid { border-color: #e07a66; }
+      .consent-row.invalid { border-color: #e07a66; }
+      .consent-err { color: #ffb3a3; }
       .faq-form-actions .faq-kakao { border-color: #d9c400; }
     }
     @media (max-width: 720px) {
@@ -2081,6 +2108,177 @@
       .quote-field input, .quote-field select, .quote-field textarea { font-size: 16px; padding: 10px 11px; }
       .quote-row { gap: 8px; }
     }
+    .quote-consent-err { margin: 6px 2px 2px; }
+
+    /* 개인정보처리방침 모달 — 견적 모달(z 120) 위에 겹쳐 열림 */
+    body.privacy-open { overflow: hidden; }
+    .privacy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .privacy-modal[hidden] { display: none; }
+    .privacy-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 18, 26, 0.58);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .privacy-panel {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 26px 60px rgba(10, 15, 22, 0.38);
+      animation: quoteIn 0.22s ease;
+    }
+    .privacy-panel:focus { outline: none; }
+    .privacy-head {
+      flex: none;
+      padding: 26px 56px 18px;
+      text-align: center;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .privacy-title {
+      font-size: clamp(20px, 2.6vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+      color: var(--brand-ink);
+    }
+    .privacy-desc {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .privacy-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 24px 22px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .privacy-body:focus { outline: none; }
+    .privacy-body a,
+    .privacy-meta a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+    .privacy-body a:hover,
+    .privacy-meta a:hover { text-decoration: underline; }
+    .privacy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .privacy-meta strong { color: var(--ink); font-weight: 700; }
+    .privacy-callout {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(140, 109, 70, 0.38);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+    .privacy-callout strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--brand-ink);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .privacy-callout p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+    .privacy-section { margin-top: 16px; }
+    .privacy-section h3 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--brand-ink);
+      margin-bottom: 4px;
+    }
+    .privacy-section h3 .num {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--navy-ink);
+      font-size: 11px;
+      font-weight: 700;
+      transform: translateY(-1px);
+    }
+    .privacy-section p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; }
+    .privacy-section p strong { color: var(--ink); font-weight: 700; }
+    .privacy-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .privacy-foot .btn-primary {
+      padding: 12px 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(29, 43, 58, 0.16);
+    }
+    .privacy-foot .btn-primary:hover { filter: brightness(1.1); }
+    @media (max-width: 420px) {
+      .privacy-modal { padding: 10px; }
+      .privacy-panel { border-radius: 18px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+      .privacy-head { padding: 22px 48px 14px; }
+      .privacy-body { padding: 16px 16px 18px; }
+      .privacy-foot { padding: 12px 14px; }
+      .privacy-foot .btn-primary { width: 100%; }
+    }
+
+    /* 푸터 개인정보처리방침 링크 */
+    .footer-privacy {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .footer-privacy:hover { color: var(--accent-dark); }
   </style>
 </head>
 <body data-tab="home">
@@ -2908,13 +3106,14 @@
             <textarea id="faqQuestion" name="question" rows="4" required placeholder="궁금하신 내용을 편하게 남겨 주세요." maxlength="1000" aria-describedby="faqQuestionErr"></textarea>
             <p class="faq-err" id="faqQuestionErr" aria-live="polite"></p>
           </div>
-          <label class="faq-consent">
-            <input id="faqConsent" name="consent" type="checkbox" required aria-describedby="faqConsentErr" />
-            <span>상담 회신 목적으로 이름·연락처·문의 내용을 확인합니다.
-              <em>수집 항목: 이름·전화번호·문의 내용 / 수집 목적: 상담 회신 / 보유 기간: 상담 완료 후 지체 없이 파기</em>
-            </span>
-          </label>
-          <p class="faq-err faq-consent-err" id="faqConsentErr" aria-live="polite"></p>
+          <div class="faq-consent consent-row" id="faqConsentRow">
+            <label class="consent-check">
+              <input id="faqConsent" name="consent" type="checkbox" required aria-describedby="faqConsentErr" />
+              <span>개인정보 수집·이용 동의 (필수)</span>
+            </label>
+            <button type="button" class="consent-detail" data-privacy-open="faq" aria-haspopup="dialog" aria-controls="privacyModal">자세히</button>
+          </div>
+          <p class="faq-err faq-consent-err consent-err" id="faqConsentErr" aria-live="polite"></p>
           <div class="faq-form-actions">
             <button type="submit" class="btn-primary" id="faqSendSms">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2963,7 +3162,8 @@
     <footer>
       <strong>늘빛장례</strong> · 30년 장례를 이어온 장례지도사 직통 상담<br />
       부산 · 경남 · 울산 · 대구 전 지역 출동 · 직통 전화 <a href="tel:01044401112" style="color:var(--accent-dark);">010-4440-1112</a><br />
-      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a> (늘빛장례 · 편안한꿈상조)
+      현장 기록 블로그 <a href="https://blog.naver.com/promise_rio" target="_blank" rel="noopener" style="color:var(--accent-dark);">blog.naver.com/promise_rio</a> (늘빛장례 · 편안한꿈상조)<br />
+      <button type="button" class="footer-privacy" data-privacy-open="footer" aria-haspopup="dialog" aria-controls="privacyModal">개인정보처리방침</button>
     </footer>
   </main>
 
@@ -3010,6 +3210,14 @@
           <textarea id="qDetail" name="detail" rows="3" placeholder="예: 부산 / 임종 전 사전 상담 또는 예상 인원" maxlength="500"></textarea>
         </div>
         <p class="quote-err" id="quoteErr" role="alert" aria-live="polite"></p>
+        <div class="consent-row" id="quoteConsentRow">
+          <label class="consent-check">
+            <input id="quoteConsent" name="consent" type="checkbox" required aria-describedby="quoteConsentErr" />
+            <span>개인정보 수집·이용 동의 (필수)</span>
+          </label>
+          <button type="button" class="consent-detail" data-privacy-open="quote" aria-haspopup="dialog" aria-controls="privacyModal">자세히</button>
+        </div>
+        <p class="consent-err quote-consent-err" id="quoteConsentErr" role="alert" aria-live="polite"></p>
         <div class="quote-actions">
           <button type="submit" class="btn-primary" id="quoteSend">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -3022,6 +3230,56 @@
           <a class="quote-calc-link" id="quoteCalcLink" href="#cost" data-go-tab="cost">비용 계산기 먼저 보기 →</a>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 개인정보처리방침 모달 (푸터 링크 · 동의 [자세히] 공용) -->
+  <div class="privacy-modal" id="privacyModal" hidden>
+    <div class="privacy-backdrop" data-privacy-close></div>
+    <div class="privacy-panel" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-describedby="privacyDesc" tabindex="-1">
+      <button type="button" class="quote-close" id="privacyClose" aria-label="개인정보처리방침 닫기">×</button>
+      <div class="privacy-head">
+        <h2 class="privacy-title" id="privacyTitle">개인정보처리방침</h2>
+        <p class="privacy-desc" id="privacyDesc">늘빛장례가 고객님의 개인정보를 어떻게 다루는지 안내드립니다.</p>
+      </div>
+      <div class="privacy-body" id="privacyBody" tabindex="0">
+        <div class="privacy-meta">
+          <span><strong>상호</strong> 늘빛장례 (구 약속장례)</span>
+          <span><strong>사업자등록번호</strong> 280-96-01758</span>
+          <span><strong>연락처</strong> <a href="tel:01044401112">010-4440-1112</a></span>
+        </div>
+        <div class="privacy-callout">
+          <strong>늘빛장례 홈페이지는 별도 서버나 데이터베이스에 고객님의 개인정보를 저장하지 않습니다.</strong>
+          <p>입력하신 내용은 고객님 휴대폰의 문자 또는 카카오톡으로만 담당 장례지도사에게 직접 전달됩니다.</p>
+        </div>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">1</span>수집하는 개인정보 항목</h3>
+          <p>상담·견적 요청 시 <strong>성함(선택), 연락처, 장례 형태, 지역·문의 내용</strong>을 입력받으며, 입력하신 항목은 상담과 안내를 위해서만 사용합니다.</p>
+        </section>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">2</span>수집 및 이용 목적</h3>
+          <p>장례 상담, 예상 비용 안내 및 문의 회신을 위해서만 이용합니다.</p>
+        </section>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">3</span>보유 및 이용 기간</h3>
+          <p><strong>홈페이지 서버 저장 없음.</strong> 문자·카카오톡으로 접수된 내용은 상담 및 장례 진행 완료 후 요청 시 즉시 삭제하며, 관련 법령상 보존이 필요한 경우 해당 기간 동안 보관 후 파기합니다.</p>
+        </section>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">4</span>제3자 제공 여부</h3>
+          <p>고객님의 동의 없이 외부에 제공하지 않습니다.</p>
+        </section>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">5</span>개인정보 보호 문의 및 파기 요청</h3>
+          <p>개인정보 열람·정정·삭제(파기)를 원하시면 늘빛장례 직통 <a href="tel:01044401112"><strong>010-4440-1112</strong></a>로 연락해 주세요. 요청하시면 지체 없이 처리해 드립니다.</p>
+        </section>
+        <section class="privacy-section">
+          <h3><span class="num" aria-hidden="true">6</span>시행일</h3>
+          <p>이 개인정보처리방침은 <strong>2026년 12월 23일</strong>부터 시행합니다.</p>
+        </section>
+      </div>
+      <div class="privacy-foot">
+        <button type="button" class="btn-primary" id="privacyConfirm">확인</button>
+      </div>
     </div>
   </div>
 
@@ -3300,7 +3558,7 @@
           [faqName, !name ? "이름을 입력해 주세요." : name.length < 2 ? "이름을 두 글자 이상 입력해 주세요." : ""],
           [faqPhone, !phone ? "전화번호를 입력해 주세요." : !/^0\d{8,10}$/.test(phoneDigits) ? "전화번호를 다시 확인해 주세요. 예: 010-1234-5678" : ""],
           [faqQuestion, !question ? "질문 내용을 입력해 주세요." : question.length < 2 ? "질문 내용을 조금만 더 자세히 적어 주세요." : ""],
-          [faqConsent, !faqConsent.checked ? "상담 회신을 위한 개인정보 수집·이용에 동의해 주세요." : ""]
+          [faqConsent, !faqConsent.checked ? "개인정보 수집·이용에 동의해 주세요." : ""]
         ];
         let firstInvalid = null;
         checks.forEach(([el, msg]) => {
@@ -3432,6 +3690,9 @@
       const noteEl = document.getElementById("quoteNote");
       const copyBtn = document.getElementById("quoteCopy");
       const calcLink = document.getElementById("quoteCalcLink");
+      const consentEl = document.getElementById("quoteConsent");
+      const consentRow = document.getElementById("quoteConsentRow");
+      const consentErrEl = document.getElementById("quoteConsentErr");
       const QUOTE_TEL = "01044401112";
       let lastFocus = null;
       let copyTimer = null;
@@ -3452,20 +3713,36 @@
         if (field) field.classList.toggle("invalid", invalid);
       }
 
+      function setQuoteConsentError(message) {
+        consentErrEl.textContent = message || "";
+        consentErrEl.classList.toggle("show", !!message);
+        consentRow.classList.toggle("invalid", !!message);
+        consentEl.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+
       function validateQuote() {
         const phone = phoneEl.value.trim();
         const digits = phone.replace(/\D/g, "");
+        let firstInvalid = null;
         if (!phone) {
           setQuoteError("연락처를 입력해 주세요.");
-          try { phoneEl.focus({ preventScroll: true }); } catch (e) { phoneEl.focus(); }
-          return null;
-        }
-        if (!/^0\d{8,10}$/.test(digits)) {
+          firstInvalid = phoneEl;
+        } else if (!/^0\d{8,10}$/.test(digits)) {
           setQuoteError("연락처를 다시 확인해 주세요. 예: 010-1234-5678");
-          try { phoneEl.focus({ preventScroll: true }); } catch (e) { phoneEl.focus(); }
+          firstInvalid = phoneEl;
+        } else {
+          setQuoteError("");
+        }
+        if (!consentEl.checked) {
+          setQuoteConsentError("개인정보 수집·이용에 동의해 주세요.");
+          if (!firstInvalid) firstInvalid = consentEl;
+        } else {
+          setQuoteConsentError("");
+        }
+        if (firstInvalid) {
+          try { firstInvalid.focus({ preventScroll: true }); } catch (e) { firstInvalid.focus(); }
           return null;
         }
-        setQuoteError("");
         return {
           name: nameEl.value.trim(),
           phone: formatQuotePhone(phone),
@@ -3543,6 +3820,8 @@
       });
       document.addEventListener("keydown", (e) => {
         if (modal.hidden) return;
+        const privacyModal = document.getElementById("privacyModal");
+        if (privacyModal && !privacyModal.hidden) return;
         if (e.key === "Escape") { e.preventDefault(); closeQuote(); return; }
         if (e.key === "Tab") {
           const list = Array.from(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
@@ -3596,8 +3875,93 @@
       phoneEl.addEventListener("input", () => {
         if (phoneEl.getAttribute("aria-invalid") === "true") setQuoteError("");
       });
+      consentEl.addEventListener("change", () => {
+        if (consentEl.getAttribute("aria-invalid") === "true") setQuoteConsentError("");
+      });
       phoneEl.addEventListener("blur", () => {
         if (/^0\d{8,10}$/.test(phoneEl.value.replace(/\D/g, ""))) phoneEl.value = formatQuotePhone(phoneEl.value.trim());
+      });
+    })();
+
+    // 개인정보처리방침 모달 — 푸터 링크 및 두 문의 폼의 [자세히] 공용
+    (function initPrivacyModal() {
+      const modal = document.getElementById("privacyModal");
+      if (!modal) return;
+      const panel = modal.querySelector(".privacy-panel");
+      const bodyEl = document.getElementById("privacyBody");
+      const closeBtn = document.getElementById("privacyClose");
+      const confirmBtn = document.getElementById("privacyConfirm");
+      let returnFocus = null;
+      let targetCheckbox = null;
+      let ownsScroll = false;
+
+      function openPrivacy(checkbox) {
+        returnFocus = document.activeElement;
+        targetCheckbox = checkbox || null;
+        confirmBtn.textContent = targetCheckbox ? "동의하고 닫기" : "확인";
+        const quoteModal = document.getElementById("quoteModal");
+        const quoteOpen = quoteModal && !quoteModal.hidden;
+        if (!quoteOpen) {
+          ownsScroll = true;
+          const sbw = window.innerWidth - document.documentElement.clientWidth;
+          document.body.style.paddingRight = sbw > 0 ? sbw + "px" : "";
+        } else {
+          ownsScroll = false;
+        }
+        document.body.classList.add("privacy-open");
+        modal.hidden = false;
+        if (bodyEl) bodyEl.scrollTop = 0;
+        try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+      }
+
+      function closePrivacy() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove("privacy-open");
+        if (ownsScroll) document.body.style.paddingRight = "";
+        ownsScroll = false;
+        targetCheckbox = null;
+        if (returnFocus && typeof returnFocus.focus === "function") {
+          try { returnFocus.focus({ preventScroll: true }); } catch (e) {}
+        }
+        returnFocus = null;
+      }
+
+      document.querySelectorAll("[data-privacy-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kind = btn.dataset.privacyOpen;
+          const checkbox = kind === "quote"
+            ? document.getElementById("quoteConsent")
+            : kind === "faq"
+              ? document.getElementById("faqConsent")
+              : null;
+          openPrivacy(checkbox);
+        });
+      });
+
+      closeBtn.addEventListener("click", closePrivacy);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target.hasAttribute("data-privacy-close")) closePrivacy();
+      });
+      confirmBtn.addEventListener("click", () => {
+        if (targetCheckbox) {
+          targetCheckbox.checked = true;
+          targetCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        closePrivacy();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (modal.hidden) return;
+        if (e.key === "Escape") { e.preventDefault(); closePrivacy(); return; }
+        if (e.key === "Tab") {
+          const list = Array.from(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter((el) => !el.disabled && el.offsetParent !== null);
+          if (!list.length) return;
+          const first = list[0];
+          const last = list[list.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
     })();
 
