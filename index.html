@@ -1200,21 +1200,164 @@
       .sea-cross-btn { width: 100%; }
     }
 
-    /* 진행 순서 */
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    /* 진행 순서 — PC(min 1024px)에서는 5단계 카드가 한 줄에 나란히 */
+    .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 14px; min-width: 0; }
     .step-badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      white-space: nowrap;
     }
-    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .step p { font-size: 13px; color: var(--ink-muted); }
+    .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.02em; word-break: keep-all; }
+    .step p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+    @media (max-width: 1023px) {
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .step { padding: 18px; }
+      .step-badge { font-size: 11px; padding: 3px 9px; margin-bottom: 10px; }
+      .step h3 { font-size: 16px; margin-bottom: 6px; }
+      .step p { font-size: 13px; }
+    }
+    @media (max-width: 640px) {
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .steps { grid-template-columns: 1fr; }
+      .step { padding: 16px; }
+    }
+
+    /* 장례상식 및 질문 — 장례상식 가이드 12편 (주제 필터 + 색상 블록 카드) */
+    .guide-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 18px; }
+    .guide-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .guide-filter:hover { border-color: var(--accent); color: var(--ink); }
+    .guide-filter.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-ink);
+      font-weight: 700;
+    }
+    .guide-count { font-size: 12px; font-weight: 700; opacity: 0.68; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+    @media (max-width: 920px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .guide-grid { grid-template-columns: 1fr; gap: 16px; } }
+    .guide-card { display: flex; flex-direction: column; min-width: 0; }
+    .guide-card[hidden] { display: none; }
+    .guide-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      aspect-ratio: 16 / 10;
+      padding: 17px 18px 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #f7f2e8;
+      box-shadow: 0 10px 24px rgba(30, 36, 43, 0.10);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .guide-box:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(30, 36, 43, 0.17); }
+    .guide-card[data-guide-cat="process"] .guide-box { background: linear-gradient(150deg, #2c3a4f 0%, #1f2a3d 100%); }
+    .guide-card[data-guide-cat="admin"] .guide-box { background: linear-gradient(150deg, #7a6652 0%, #604f3e 100%); }
+    .guide-card[data-guide-cat="special"] .guide-box { background: linear-gradient(150deg, #4a5f58 0%, #384a44 100%); }
+    .guide-no {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .guide-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      line-height: 1.2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f5efe2;
+    }
+    .guide-card[data-guide-cat="process"] .guide-tag {
+      background: rgba(232, 207, 168, 0.18);
+      border-color: rgba(232, 207, 168, 0.4);
+      color: #f3ddb6;
+    }
+    .guide-box-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.34;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+      color: #faf6ee;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .guide-nowrap { white-space: nowrap; }
+    .guide-body { padding: 11px 3px 0; display: flex; flex-direction: column; flex: 1; }
+    .guide-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.58;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .guide-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+    }
+    .guide-date { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; }
+    .guide-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .guide-link:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 380px) {
+      .guide-box { padding: 15px 15px 14px; }
+      .guide-box-title { font-size: 17.5px; }
+    }
 
     /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
@@ -2297,8 +2440,8 @@
         <button type="button" class="nav-tab" data-tab="cost">상품·비용</button>
         <button type="button" class="nav-tab" data-tab="general">2·3일장례</button>
         <button type="button" class="nav-tab" data-tab="basic">무빈소·기초수급자·해양장</button>
-        <button type="button" class="nav-tab" data-tab="steps">진행 및 고객후기</button>
-        <button type="button" class="nav-tab" data-tab="faq">고객질문</button>
+        <button type="button" class="nav-tab" data-tab="faq">장례상식 및 질문</button>
+        <button type="button" class="nav-tab" data-tab="steps">고객후기</button>
       </nav>
       <a class="header-tel" href="tel:01044401112">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2813,12 +2956,12 @@
       </div>
     </div>
 
-    <!-- 5. 진행 및 고객후기 -->
+    <!-- 5. 고객후기 -->
     <div class="tab-panel" id="panel-steps">
       <div class="banner-visual">
         <img src="care.webp" alt="촛불과 흰 꽃이 놓인 평온한 추모 공간 이미지" width="1122" height="1402" loading="lazy" decoding="async" />
       </div>
-      <span class="eyebrow">진행 절차</span>
+      <span class="eyebrow">고객후기 · 진행 절차</span>
       <h2 class="sec-title serif">접수부터 사후 행정까지 5단계 동행</h2>
       <p class="sec-sub">무엇을 먼저 해야 할지 모르실 때도 순서대로 빠짐없이 챙겨 드립니다.</p>
       <div class="steps">
@@ -2990,7 +3133,7 @@
 
       <div class="block-gap"></div>
       <section class="thanks" aria-labelledby="thanksTitle">
-        <span class="eyebrow">실제 수신 문자</span>
+        <span class="eyebrow">고객후기 · 실제 수신 문자</span>
         <h2 class="sec-title serif" id="thanksTitle">고객 감사 인사</h2>
         <p class="sec-sub">개인정보와 민감 내용은 모두 제외하고, 실제 감사 문자 내용만 담았습니다.</p>
 
@@ -3040,12 +3183,212 @@
       </section>
     </div>
 
-    <!-- 6. 고객질문 -->
+    <!-- 6. 장례상식 및 질문 -->
     <div class="tab-panel" id="panel-faq">
-      <h2 class="sec-title serif">자주 묻는 질문</h2>
-      <p class="sec-sub">상담 전에 많이 물어보시는 내용을 정리했습니다.</p>
-      <a class="faq-jump" href="#faqFormCard">찾는 답이 없으신가요? 직접 질문 남기기 ↓</a>
-      <div class="faq-list">
+      <section class="guide-sec" id="guideSec" aria-labelledby="guideTitle">
+        <span class="eyebrow">장례상식 가이드</span>
+        <h2 class="sec-title serif" id="guideTitle">임종부터 사후 행정까지, 장례상식 12편</h2>
+        <p class="sec-sub">
+          늘빛장례 블로그에 정리한 장례 절차·사망신고·자연장 글을 주제별로 모았습니다.
+          카드를 누르면 네이버 블로그 원문이 새 창으로 열립니다.
+        </p>
+        <div class="guide-filters" role="group" aria-label="장례상식 주제별 보기">
+          <button type="button" class="guide-filter active" data-guide-filter="all" aria-pressed="true">전체 <span class="guide-count">12</span></button>
+          <button type="button" class="guide-filter" data-guide-filter="process" aria-pressed="false">임종~3일차 절차 <span class="guide-count">5</span></button>
+          <button type="button" class="guide-filter" data-guide-filter="admin" aria-pressed="false">사망신고·행정 <span class="guide-count">3</span></button>
+          <button type="button" class="guide-filter" data-guide-filter="special" aria-pressed="false">자연장·개장·특수 <span class="guide-count">4</span></button>
+        </div>
+        <div class="guide-grid" id="guideGrid">
+          <article class="guide-card" data-guide-cat="process">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/224473516694" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">01</span>
+              <span class="guide-tag">임종~3일차 절차</span>
+              <h3 class="guide-box-title">장례절차와 상주가 해야 할 일</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">갑작스러운 임종 뒤 상주의 역할과 사망·매장·화장 신고를 정리했습니다.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2026-11-11">2026.11.11</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/224473516694" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="process">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223641163003" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">02</span>
+              <span class="guide-tag">임종~3일차 절차</span>
+              <h3 class="guide-box-title">장례절차 1일차에 해야 할 일</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">임종·운구, 사망진단서, 수시·안치, 빈소 설치와 화장 예약까지 1일차 순서.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-10-31">2024.10.31</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223641163003" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="process">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223641173811" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">03</span>
+              <span class="guide-tag">임종~3일차 절차</span>
+              <h3 class="guide-box-title">장례절차 2일차에 해야 할 일</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">염습과 입관, 상복 착용, 문상객 맞이까지 장례 둘째 날의 절차를 설명합니다.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-10-31">2024.10.31</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223641173811" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="process">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223641196157" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">04</span>
+              <span class="guide-tag">임종~3일차 절차</span>
+              <h3 class="guide-box-title">장례절차 3일차에 해야 할 일 <span class="guide-nowrap">(화장할 때)</span></h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">비용 정산, 발인·운구, 화장시설 접수, 화장·분골과 봉안까지 3일차 순서.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-10-31">2024.10.31</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223641196157" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="process">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223641406500" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">05</span>
+              <span class="guide-tag">임종~3일차 절차</span>
+              <h3 class="guide-box-title">장례절차 3일차에 해야 할 일 <span class="guide-nowrap">(매장할 때)</span></h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">비용 정산, 발인·운구, 공원묘지 접수, 하관과 성분·봉분까지 3일차 순서.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-10-31">2024.10.31</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223641406500" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="admin">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223646414959" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">06</span>
+              <span class="guide-tag">사망신고·행정</span>
+              <h3 class="guide-box-title">사망신고 후속조치 관련 이야기</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">금융·토지 조회, 상속 등기, 한정승인·포기, 장제비 등 사후 행정 정리.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-04">2024.11.04</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223646414959" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="admin">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223646389475" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">07</span>
+              <span class="guide-tag">사망신고·행정</span>
+              <h3 class="guide-box-title">사망 후 후속조치 안내</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">화장지원금, 재산·상속인 조회, 장제비·국민연금·보험금 청구까지 챙길 일.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-04">2024.11.04</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223646389475" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="admin">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223740863323" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">08</span>
+              <span class="guide-tag">사망신고·행정</span>
+              <h3 class="guide-box-title">설·추석 연휴 사망 시 주민등록등본 발급하기</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">명절 연휴에 서류 발급이 막힐 때 정부24로 고인의 주민등록등본을 받는 방법.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2025-01-28">2025.01.28</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223740863323" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="special">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223649045642" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">09</span>
+              <span class="guide-tag">자연장·개장·특수</span>
+              <h3 class="guide-box-title">자연장 제도에 대해 알아봅시다</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">화장한 유골을 수목·화초·잔디 밑에 묻는 자연장. 방법·용기·제한행위까지.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-06">2024.11.06</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223649045642" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="special">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223657506856" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">10</span>
+              <span class="guide-tag">자연장·개장·특수</span>
+              <h3 class="guide-box-title">개장 절차에 대해 알아봅시다</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">묘지 이장 시 개장신고 절차와 구비서류, 집단묘지 개장·연고자 통보 기준.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-12">2024.11.12</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223657506856" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="special">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223649286341" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">11</span>
+              <span class="guide-tag">자연장·개장·특수</span>
+              <h3 class="guide-box-title">무연고 관련 법적 내용</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">무연고 사망 시 지자체 처리 절차와 가족이 아니어도 장례를 맡을 수 있는 경우.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-06">2024.11.06</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223649286341" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-guide-cat="special">
+            <a class="guide-box" href="https://blog.naver.com/promise_rio/223647834485" target="_blank" rel="noopener">
+              <span class="guide-no" aria-hidden="true">12</span>
+              <span class="guide-tag">자연장·개장·특수</span>
+              <h3 class="guide-box-title">분묘기지권의 의미 및 설명</h3>
+            </a>
+            <div class="guide-body">
+              <p class="guide-desc">남의 땅에 묘를 세워 생기는 분묘기지권. 설치기간 30년과 연장, 종료 후 절차.</p>
+              <div class="guide-meta">
+                <time class="guide-date" datetime="2024-11-05">2024.11.05</time>
+                <a class="guide-link" href="https://blog.naver.com/promise_rio/223647834485" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="block-gap"></div>
+
+      <section class="faq-sec" id="faqSec" aria-labelledby="faqTitle">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 class="sec-title serif" id="faqTitle">상담 전에 많이 묻는 질문</h2>
+        <p class="sec-sub">상담 전에 많이 물어보시는 내용을 정리했습니다.</p>
+        <a class="faq-jump" href="#faqFormCard">찾는 답이 없으신가요? 직접 질문 남기기 ↓</a>
+        <div class="faq-list">
         <div class="faq-item open">
           <button type="button" class="faq-q">
             <span>정말 장례식장이나 화장장 비용에 추가 수수료가 없나요?</span>
@@ -3083,6 +3426,7 @@
           </div>
         </div>
       </div>
+      </section>
 
       <section class="faq-form-card" id="faqFormCard" aria-labelledby="faqFormTitle">
         <span class="faq-form-eyebrow">직접 질문 남기기</span>
@@ -3168,7 +3512,7 @@
   </main>
 
   <nav class="dock" aria-label="장례 안내 바로가기">
-    <a class="dock-link" href="#steps" data-go-tab="steps">
+    <a class="dock-link" href="#faq" data-go-tab="faq">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       <span>장례에 필요한 사항</span>
     </a>
@@ -3407,6 +3751,27 @@
         btn.parentElement.classList.toggle("open");
       });
     });
+
+    // 장례상식 가이드 12편 — 주제 필터 (전체 / 임종~3일차 절차 / 사망신고·행정 / 자연장·개장·특수)
+    (function initGuideFilter() {
+      const guideSec = document.getElementById("guideSec");
+      if (!guideSec) return;
+      const pills = Array.from(guideSec.querySelectorAll(".guide-filter"));
+      const cards = Array.from(guideSec.querySelectorAll(".guide-card"));
+      function applyGuideFilter(cat) {
+        pills.forEach((pill) => {
+          const on = pill.dataset.guideFilter === cat;
+          pill.classList.toggle("active", on);
+          pill.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        cards.forEach((card) => {
+          card.hidden = cat !== "all" && card.dataset.guideCat !== cat;
+        });
+      }
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => applyGuideFilter(pill.dataset.guideFilter));
+      });
+    })();
 
     // 배경 영상 타임라인(약 18초): 0~5초 바다·글귀 1 / 5~9초 햇살 숲·글귀 2 / 9~13초 흰 국화 들밭·글귀 3 / 13~18초 글귀가 잦아들며 늘빛장례 로고 엔딩
     const heroVideo = document.querySelector(".hero-video");
