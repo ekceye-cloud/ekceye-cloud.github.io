@@ -216,7 +216,7 @@
     .tel-compact { display: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
 
     /* 좁은 화면 — 1행 로고+상호 / 24시 상담, 2행 메뉴 가로 스크롤 */
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .wrap.header-inner {
         flex-wrap: wrap;
         height: auto;
@@ -259,6 +259,10 @@
         padding: 6px 14px 5px;
       }
       .nav-tab { padding: 6px 7px; }
+    }
+    /* 480~519px: 한 줄 유지 — 글씨·좌우 여백만 살짝 더 압축(480px대 넘침 방지) */
+    @media (max-width: 519px) {
+      .nav-tab { font-size: 12.5px; padding: 6px 5px; }
     }
     /* 479px 이하(360~430 일반 폰 기준): 6개 메뉴를 3+3 두 줄로 — 5+1·4+2 고아 줄바꿈 방지, 각 버튼은 글씨 폭에 맞춘 알약으로 열 가운데 정렬 */
     @media (max-width: 479px) {
@@ -1602,6 +1606,72 @@
     .blog-link-t { font-size: 14px; font-weight: 700; color: var(--ink); }
     .blog-link-u { font-size: 11px; color: var(--ink-muted); word-break: break-all; line-height: 1.4; }
 
+    /* 고객 감사 인사 — 실제 수신 문자 (개인정보·민감 내용 제거본) */
+    .thanks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .thanks-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .thanks-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+    .thanks-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .thanks-date { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.01em; }
+    .thanks-shot { width: 100%; }
+    .thanks-shot img {
+      max-width: 420px;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 10px 24px rgba(30, 36, 43, 0.16), 0 0 0 1px rgba(30, 36, 43, 0.05);
+    }
+    .thanks-quote {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .thanks-quote p {
+      font-size: clamp(14.5px, 1.25vw, 16px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .thanks-quote cite {
+      font-style: normal;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+    @media (prefers-color-scheme: dark) {
+      .thanks-shot img { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    }
+    @media (max-width: 620px) {
+      .thanks-card { padding: 16px 16px 18px; }
+    }
+
     /* 가격의 원칙 */
     .price-principle { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 720px) { .price-principle { grid-template-columns: 1fr; } }
@@ -1835,6 +1905,182 @@
       .dock-link svg { width: 14px; height: 14px; }
       .dock-cta { padding: 9px 13px; font-size: 12.5px; }
     }
+
+    /* 간편 장례 견적 요청 모달 — 하단 독 '장례 견적 받기' */
+    body.quote-open { overflow: hidden; }
+    .quote-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .quote-modal[hidden] { display: none; }
+    .quote-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 18, 26, 0.58);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .quote-panel {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 26px 60px rgba(10, 15, 22, 0.38);
+      padding: 26px 24px 20px;
+      animation: quoteIn 0.22s ease;
+    }
+    .quote-panel:focus { outline: none; }
+    @keyframes quoteIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .quote-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quote-close:hover { color: var(--ink); background: var(--line); }
+    .quote-title {
+      font-size: clamp(19px, 2.4vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+      color: var(--brand-ink);
+      padding-right: 34px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .quote-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quote-field { margin-bottom: 12px; min-width: 0; }
+    .quote-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .quote-field input,
+    .quote-field select,
+    .quote-field textarea {
+      width: 100%;
+      display: block;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .quote-field select {
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+    .quote-field textarea { min-height: 74px; resize: vertical; }
+    .quote-field input::placeholder,
+    .quote-field textarea::placeholder { color: var(--ink-muted); opacity: 0.62; }
+    .quote-field input:focus,
+    .quote-field select:focus,
+    .quote-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(140, 109, 70, 0.16);
+    }
+    .quote-field.invalid input {
+      border-color: #b4432f;
+      box-shadow: 0 0 0 3px rgba(180, 67, 47, 0.12);
+    }
+    .quote-err {
+      display: none;
+      margin: -2px 0 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b4432f;
+      line-height: 1.45;
+    }
+    .quote-err.show { display: block; }
+    .quote-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .quote-actions .btn-primary {
+      flex: 1 1 auto;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(29, 43, 58, 0.16);
+    }
+    .quote-actions .btn-primary:hover { filter: brightness(1.1); }
+    .quote-actions .btn-secondary { padding: 13px 16px; font-size: 14px; }
+    .quote-actions .btn-secondary:hover { background: var(--accent-soft); }
+    .quote-actions .btn-secondary.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .quote-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .quote-note:empty { display: none; }
+    .quote-foot { margin-top: 12px; text-align: center; }
+    .quote-calc-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .quote-calc-link:hover { text-decoration: underline; }
+    @media (prefers-color-scheme: dark) {
+      .quote-field select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a6adb6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      }
+      .quote-err { color: #ffb3a3; }
+      .quote-field.invalid input { border-color: #e07a66; box-shadow: 0 0 0 3px rgba(224, 122, 102, 0.18); }
+    }
+    @media (max-width: 420px) {
+      .quote-modal { padding: 12px; }
+      .quote-panel { padding: 22px 16px 16px; border-radius: 20px; }
+      .quote-field input, .quote-field select, .quote-field textarea { font-size: 16px; padding: 10px 11px; }
+      .quote-row { gap: 8px; }
+    }
   </style>
 </head>
 <body data-tab="home">
@@ -1853,7 +2099,7 @@
         <button type="button" class="nav-tab" data-tab="cost">상품·비용</button>
         <button type="button" class="nav-tab" data-tab="general">2·3일장례</button>
         <button type="button" class="nav-tab" data-tab="basic">무빈소·기초수급자·해양장</button>
-        <button type="button" class="nav-tab" data-tab="steps">진행·후기</button>
+        <button type="button" class="nav-tab" data-tab="steps">진행 및 고객후기</button>
         <button type="button" class="nav-tab" data-tab="faq">고객질문</button>
       </nav>
       <a class="header-tel" href="tel:01044401112">
@@ -2369,7 +2615,7 @@
       </div>
     </div>
 
-    <!-- 5. 진행·후기 -->
+    <!-- 5. 진행 및 고객후기 -->
     <div class="tab-panel" id="panel-steps">
       <div class="banner-visual">
         <img src="care.webp" alt="촛불과 흰 꽃이 놓인 평온한 추모 공간 이미지" width="1122" height="1402" loading="lazy" decoding="async" />
@@ -2543,6 +2789,57 @@
           </div>
         </div>
       </section>
+
+      <div class="block-gap"></div>
+      <section class="thanks" aria-labelledby="thanksTitle">
+        <span class="eyebrow">실제 수신 문자</span>
+        <h2 class="sec-title serif" id="thanksTitle">고객 감사 인사</h2>
+        <p class="sec-sub">개인정보와 민감 내용은 모두 제외하고, 실제 감사 문자 내용만 담았습니다.</p>
+
+        <div class="thanks-grid">
+          <figure class="thanks-card">
+            <div class="thanks-meta">
+              <span class="thanks-pill">거창 · 모친상</span>
+              <time class="thanks-date" datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <div class="thanks-shot">
+              <img src="img/reviews/sms-2026-12-20-geochang.jpg" alt="2026년 12월 20일 거창 모친상 장례 후 고객님이 보내주신 실제 문자 캡처. 장례가 원활히 진행되도록 도와주셔서 감사합니다. 깊은 감사의 말씀을 올립니다." width="1040" height="468" loading="lazy" decoding="async" />
+            </div>
+            <blockquote class="thanks-quote">
+              <p>“장례가 원활히 진행되도록 도와주셔서 감사합니다.”</p>
+              <cite>실제 고객님이 보내주신 문자 중</cite>
+            </blockquote>
+          </figure>
+
+          <figure class="thanks-card">
+            <div class="thanks-meta">
+              <span class="thanks-pill">바다장 (해양장)</span>
+              <time class="thanks-date" datetime="2026-10-06">2026.10.06</time>
+            </div>
+            <div class="thanks-shot">
+              <img src="img/reviews/sms-2026-10-06-sea.jpg" alt="2026년 10월 6일 바다장(해양장) 장례 후 고객님과 주고받은 실제 문자 캡처. 어제까지 울할머니 장례에 관련해서 세심한 배려와 가족들에게 친절을 베풀어주셔서 감사합니다. 어쩔수 없이 겪게 슬픈일이지만 잘 이겨내시길 바랍니다 그리고 좋은 맘으로 일 진행 봐주셔서 감사합니다. 항상 가족과 함께 하시길 바랍니다." width="1208" height="1362" loading="lazy" decoding="async" />
+            </div>
+            <blockquote class="thanks-quote">
+              <p>“세심한 배려와 가족들에게 친절을 베풀어주셔서 감사합니다”</p>
+              <cite>실제 고객님이 보내주신 문자 중</cite>
+            </blockquote>
+          </figure>
+
+          <figure class="thanks-card">
+            <div class="thanks-meta">
+              <span class="thanks-pill">부산 · 무빈소 (기초수급자)</span>
+              <time class="thanks-date" datetime="2026-10-06">2026.10.06</time>
+            </div>
+            <div class="thanks-shot">
+              <img src="img/reviews/sms-2026-10-06-busan.jpg" alt="2026년 10월 6일 부산 무빈소(기초수급자) 장례 후 고객님과 주고받은 실제 문자 캡처. 네 잘 마무리하고 오셨는지요? / 네 덕분에 잘 다녀왔습니다 정말로 감사해요 / 네 어머니 잘 위로하시고 앞으로 더 행복하고 즐거운 시간만 가득하길 바랍니다" width="1208" height="600" loading="lazy" decoding="async" />
+            </div>
+            <blockquote class="thanks-quote">
+              <p>“네 덕분에 잘 다녀왔습니다 정말로 감사해요”</p>
+              <cite>실제 고객님이 보내주신 문자 중</cite>
+            </blockquote>
+          </figure>
+        </div>
+      </section>
     </div>
 
     <!-- 6. 고객질문 -->
@@ -2675,10 +2972,58 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       <span>장례에 필요한 사항</span>
     </a>
-    <a class="dock-cta" href="#cost" data-go-tab="cost">
+    <a class="dock-cta" href="#cost" id="dockQuote" aria-haspopup="dialog" aria-controls="quoteModal">
       <span class="dock-plus" aria-hidden="true">+</span><span>장례 견적 받기</span>
     </a>
   </nav>
+
+  <!-- 간편 장례 견적 요청 모달 (하단 독 '장례 견적 받기') -->
+  <div class="quote-modal" id="quoteModal" hidden>
+    <div class="quote-backdrop" data-quote-close></div>
+    <div class="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" aria-describedby="quoteDesc" tabindex="-1">
+      <button type="button" class="quote-close" id="quoteClose" aria-label="견적 요청 창 닫기">×</button>
+      <h2 class="quote-title" id="quoteTitle">간편 장례 견적 요청</h2>
+      <p class="quote-desc" id="quoteDesc">내용을 적어 보내 주시면 30년 장례를 이어온 장례지도사가 바로 안내해 드립니다.</p>
+      <form id="quoteForm" novalidate>
+        <div class="quote-row">
+          <div class="quote-field">
+            <label for="qName">성함</label>
+            <input id="qName" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="40" />
+          </div>
+          <div class="quote-field">
+            <label for="qPhone">연락처</label>
+            <input id="qPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20" aria-describedby="quoteErr" />
+          </div>
+        </div>
+        <div class="quote-field">
+          <label for="qType">장례 형태</label>
+          <select id="qType" name="type">
+            <option value="일반 2·3일장">일반 2·3일장</option>
+            <option value="무빈소 장례">무빈소 장례</option>
+            <option value="기초수급자 무빈소">기초수급자 무빈소</option>
+            <option value="해양장 (바다장)">해양장 (바다장)</option>
+            <option value="상담 후 결정">상담 후 결정</option>
+          </select>
+        </div>
+        <div class="quote-field">
+          <label for="qDetail">지역 / 내용</label>
+          <textarea id="qDetail" name="detail" rows="3" placeholder="예: 부산 / 임종 전 사전 상담 또는 예상 인원" maxlength="500"></textarea>
+        </div>
+        <p class="quote-err" id="quoteErr" role="alert" aria-live="polite"></p>
+        <div class="quote-actions">
+          <button type="submit" class="btn-primary" id="quoteSend">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            문자 보내기
+          </button>
+          <button type="button" class="btn-secondary" id="quoteCopy">문구 복사</button>
+        </div>
+        <p class="quote-note" id="quoteNote" role="status" aria-live="polite"></p>
+        <div class="quote-foot">
+          <a class="quote-calc-link" id="quoteCalcLink" href="#cost" data-go-tab="cost">비용 계산기 먼저 보기 →</a>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
     const VALID_TABS = new Set(["home", "cost", "general", "basic", "steps", "faq"]);
@@ -3070,6 +3415,191 @@
         if (/^0\d{8,10}$/.test(faqPhone.value.replace(/\D/g, ""))) faqPhone.value = formatFaqPhone(faqPhone.value.trim());
       });
     }
+
+    // 간편 장례 견적 요청 모달 — 하단 독 '장례 견적 받기'
+    (function initQuoteModal() {
+      const modal = document.getElementById("quoteModal");
+      const trigger = document.getElementById("dockQuote");
+      if (!modal || !trigger) return;
+      const panel = modal.querySelector(".quote-panel");
+      const closeBtn = document.getElementById("quoteClose");
+      const form = document.getElementById("quoteForm");
+      const nameEl = document.getElementById("qName");
+      const phoneEl = document.getElementById("qPhone");
+      const typeEl = document.getElementById("qType");
+      const detailEl = document.getElementById("qDetail");
+      const errEl = document.getElementById("quoteErr");
+      const noteEl = document.getElementById("quoteNote");
+      const copyBtn = document.getElementById("quoteCopy");
+      const calcLink = document.getElementById("quoteCalcLink");
+      const QUOTE_TEL = "01044401112";
+      let lastFocus = null;
+      let copyTimer = null;
+
+      function formatQuotePhone(value) {
+        const d = value.replace(/\D/g, "");
+        if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+        if (d.length === 10) return d.startsWith("02") ? "02-" + d.slice(2, 6) + "-" + d.slice(6) : d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+        return value;
+      }
+
+      function setQuoteError(message) {
+        errEl.textContent = message || "";
+        errEl.classList.toggle("show", !!message);
+        const invalid = !!message;
+        phoneEl.setAttribute("aria-invalid", invalid ? "true" : "false");
+        const field = phoneEl.closest(".quote-field");
+        if (field) field.classList.toggle("invalid", invalid);
+      }
+
+      function validateQuote() {
+        const phone = phoneEl.value.trim();
+        const digits = phone.replace(/\D/g, "");
+        if (!phone) {
+          setQuoteError("연락처를 입력해 주세요.");
+          try { phoneEl.focus({ preventScroll: true }); } catch (e) { phoneEl.focus(); }
+          return null;
+        }
+        if (!/^0\d{8,10}$/.test(digits)) {
+          setQuoteError("연락처를 다시 확인해 주세요. 예: 010-1234-5678");
+          try { phoneEl.focus({ preventScroll: true }); } catch (e) { phoneEl.focus(); }
+          return null;
+        }
+        setQuoteError("");
+        return {
+          name: nameEl.value.trim(),
+          phone: formatQuotePhone(phone),
+          type: typeEl.value,
+          detail: detailEl.value.trim()
+        };
+      }
+
+      function buildQuoteMessage(data) {
+        let message = "[늘빛장례 간편 견적 요청]";
+        if (data.name) message += "\n성함: " + data.name;
+        message += "\n연락처: " + data.phone;
+        message += "\n장례 형태: " + data.type;
+        if (data.detail) message += "\n지역 / 내용: " + data.detail;
+        return message;
+      }
+
+      function buildQuoteSmsUrl(message) {
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        // iOS는 번호 뒤 &body=, Android·기타는 ?body= 형식으로 본문을 붙임
+        return "sms:" + QUOTE_TEL + (isIOS ? "&body=" : "?body=") + encodeURIComponent(message);
+      }
+
+      function legacyCopyQuoteText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function copyQuoteText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopyQuoteText(text));
+        }
+        return Promise.resolve(legacyCopyQuoteText(text));
+      }
+
+      function openQuote() {
+        lastFocus = document.activeElement;
+        const sbw = window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.paddingRight = sbw > 0 ? sbw + "px" : "";
+        modal.hidden = false;
+        document.body.classList.add("quote-open");
+        try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+      }
+
+      function closeQuote() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove("quote-open");
+        document.body.style.paddingRight = "";
+        if (lastFocus && typeof lastFocus.focus === "function") {
+          try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+        }
+      }
+
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        openQuote();
+      });
+      closeBtn.addEventListener("click", closeQuote);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target.hasAttribute("data-quote-close")) closeQuote();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (modal.hidden) return;
+        if (e.key === "Escape") { e.preventDefault(); closeQuote(); return; }
+        if (e.key === "Tab") {
+          const list = Array.from(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter((el) => !el.disabled && el.offsetParent !== null);
+          if (!list.length) return;
+          const first = list[0];
+          const last = list[list.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      if (calcLink) calcLink.addEventListener("click", () => closeQuote());
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = validateQuote();
+        if (!data) { noteEl.textContent = ""; return; }
+        const message = buildQuoteMessage(data);
+        const smsUrl = buildQuoteSmsUrl(message);
+        noteEl.textContent = "문자 앱이 열리면 그대로 전송해 주세요. 열리지 않으면 [문구 복사]를 눌러 010-4440-1112로 보내 주시면 됩니다.";
+        try {
+          const a = document.createElement("a");
+          a.href = smsUrl;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (err) {}
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const data = validateQuote();
+        if (!data) return;
+        const message = buildQuoteMessage(data);
+        copyQuoteText(message).then((ok) => {
+          noteEl.textContent = ok
+            ? "요청 문구가 복사되었습니다. 010-4440-1112로 문자 보내 주세요."
+            : "자동 복사가 되지 않았습니다. 직접 010-4440-1112로 문자 보내 주세요.";
+          if (ok) {
+            copyBtn.textContent = "복사 완료 ✓";
+            copyBtn.classList.add("copied");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyBtn.textContent = "문구 복사";
+              copyBtn.classList.remove("copied");
+            }, 2400);
+          }
+        });
+      });
+
+      phoneEl.addEventListener("input", () => {
+        if (phoneEl.getAttribute("aria-invalid") === "true") setQuoteError("");
+      });
+      phoneEl.addEventListener("blur", () => {
+        if (/^0\d{8,10}$/.test(phoneEl.value.replace(/\D/g, ""))) phoneEl.value = formatQuotePhone(phoneEl.value.trim());
+      });
+    })();
 
     renderCalc();
   </script>
