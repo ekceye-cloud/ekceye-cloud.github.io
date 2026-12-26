@@ -4074,13 +4074,24 @@
     let currentType = "general";
     let currentRegion = "busan";
 
+    const GENERAL_TILDE_REGIONS = new Set(["tongyeong", "gyeongnam", "other"]);
+
     function renderCalc() {
       const info = DATA[currentType];
       const isSea = currentType === "sea";
       document.getElementById("resLabel").textContent = info.label;
-      document.getElementById("resPrice").textContent = info.price;
+      let priceText = info.price;
+      if (currentType === "general" && GENERAL_TILDE_REGIONS.has(currentRegion)) {
+        priceText = "200만 원대~ (상담 후 확정)";
+      }
+      document.getElementById("resPrice").textContent = priceText;
       const regionNote = isSea ? SEA_REGION_NOTE[currentRegion] : REGION_NOTE[currentRegion];
-      document.getElementById("resDesc").textContent = info.desc + " (" + regionNote + ")";
+      const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const highlightedNote = escapeHtml(regionNote).replace(
+        "기본 진행비는 동일하나, 원거리 이동이나 지역 여건(읍·면 등)",
+        '<span style="color:#B91C1C;font-weight:700;">기본 진행비는 동일하나, 원거리 이동이나 지역 여건(읍·면 등)</span>'
+      );
+      document.getElementById("resDesc").innerHTML = escapeHtml(info.desc) + " (" + highlightedNote + ")";
       document.getElementById("stdResult").hidden = isSea;
       document.getElementById("seaResult").hidden = !isSea;
     }
